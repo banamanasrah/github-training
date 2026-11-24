@@ -228,15 +228,6 @@ grep "error" file        # search for text (grep -r searches recursively, -i ign
 find . -name "*.java"    # find files by name
 ```
 
-### 5.3 Pipes and redirection
-```bash
-ls | wc -l                       # pipe output of one command into another
-cat app.log | grep ERROR | head  # chain commands
-echo "hello" > file.txt          # overwrite a file
-echo "more" >> file.txt          # append to a file
-command 2> errors.txt            # redirect errors
-```
-
 ### 5.4 Permissions and ownership
 ```bash
 ls -l                    # shows permissions like -rwxr-xr--
@@ -247,26 +238,6 @@ sudo <command>           # run as administrator (use carefully)
 ```
 Learn how to read `rwx` for **user, group, other**.
 
-### 5.5 Processes and system
-```bash
-ps aux                   # list processes
-top                      # live process view (htop is nicer if installed)
-kill <pid>               # stop a process (kill -9 forces it)
-df -h                    # disk usage
-du -sh dir               # size of a directory
-free -h                  # memory usage
-uname -a                 # system info
-```
-
-### 5.6 Networking
-```bash
-curl -i http://localhost:8080/api/health   # make HTTP requests
-ping host                                  # check reachability
-ss -tulpn                                  # which ports are listening (netstat on older systems)
-lsof -i :8080                              # what is using port 8080
-ssh user@host                              # connect to a remote machine
-scp file user@host:/path                   # copy files over SSH
-```
 
 ### 5.7 Environment and packages
 ```bash
@@ -275,14 +246,6 @@ echo $DB_USERNAME           # print it
 env                         # list environment variables
 which java                  # where is this program?
 apt update && apt install <package>   # Debian/Ubuntu package manager
-```
-
-### 5.8 Shell scripting basics
-```bash
-#!/bin/bash
-set -e                      # stop on the first error
-echo "Building..."
-./mvnw clean package
 ```
 
 ### Self-check
@@ -321,6 +284,9 @@ docker stop db && docker rm db       # stop and remove it
 docker images                        # list images
 docker build -t my-app:1.0 .         # build an image from a Dockerfile
 docker volume ls                     # list volumes
+docker compose up -d
+docker compose restart
+docker compose down
 ```
 Understand what each flag does (`-d`, `-p host:container`, `-e`, `-v`, `--name`).
 
