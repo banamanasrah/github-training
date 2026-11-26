@@ -8,5 +8,7 @@ public interface UserRepository extends JpaRepository<UserDb, Integer> {
 
     Optional<UserDb> findByEmail(String email);
 
+   // Optional<UserDb> setPassword(String newPassword);
+
 }
 
