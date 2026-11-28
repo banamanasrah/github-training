@@ -4,7 +4,7 @@ import { useState, useContext } from "react";
 import AuthLayout from "../components/auth/AuthLayout";
 import FormInput from "../components/auth/FormInput";
 import Button from "../components/ui/Button";
-import { AuthContext } from "../context/AuthContext";
+import { AuthContext } from "../context/AuthContext.js";
 
 function RegisterPage() {
   const [firstname, setFirstname] = useState("");

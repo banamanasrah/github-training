@@ -1,18 +1,24 @@
-import { useState,useContext } from "react";
+import { useState, useContext } from "react";
 import AuthLayout from "../components/auth/AuthLayout";
 import FormInput from "../components/auth/FormInput";
 import Button from "../components/ui/Button";
-import { AuthContext } from "../context/AuthContext";
+import { AuthContext } from "../context/AuthContext.js";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+
 
 function LoginPage() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [error,setError]=useState("");
-    const [isLoading,setIsLoading]=useState(false);
-/*Initially, error is an empty string, so nothing appears.
-When the user submits the form and login fails, setError() updates the error state.
- React re-renders, and the error message appears above the button. */
+    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
+    const navigate = useNavigate();
+
+    const location = useLocation();
+    const message = location.state?.message ?? "";
+    /*Initially, error is an empty string, so nothing appears.
+    When the user submits the form and login fails, setError() updates the error state.
+     React re-renders, and the error message appears above the button. */
 
 
     const { loginUser } = useContext(AuthContext);
@@ -28,22 +34,28 @@ When the user submits the form and login fails, setError() updates the error sta
     setEmail updates that value.
     "" means the input starts empty.*/
 
-   async function handleSubmit(e) {
-    e.preventDefault();
-  
+    async function handleSubmit(e) {
+        e.preventDefault();
 
-    setError("");
-    setIsLoading(true);//Start loading
-    try {
-        await loginUser({ email, password });
-        console.log("Login successful!");
-    } catch (error) {
-       setError(error.response?.data?.message||"Login failed.please check you credntials.");
-    }finally{
-        setIsLoading(false);//isLoading only tracks whether the request is still processing.
+
+        setError("");
+        setIsLoading(true);//Start loading
+        try {
+            await loginUser({ email, password });
+            console.log("Login successful!");
+            navigate("/profile", {
+                state: {
+                    message: "you have entered to your account successfully !"
+                }
+            });
+
+        } catch (error) {
+            setError(error.response?.data?.message || "Login failed.please check you credntials.");
+        } finally {
+            setIsLoading(false);//isLoading only tracks whether the request is still processing.
+        }
+
     }
-
-}
 
 
     return (
@@ -71,15 +83,21 @@ When the user submits the form and login fails, setError() updates the error sta
                         onChange={setPassword}
                     />
 
-                    <a href="#" className="auth-forgot">
+                    <Link to="/forgot-password" className="auth-forgot">
                         Forgot password?
-                    </a>
-                     {error&&<p role="alert">{error}</p>}
+                    </Link>
+
+                    {error && <p role="alert">{error}</p>}
                     <Button type="submit">
-                        {isLoading?"Signing in...":"Sign In"}
+                        {isLoading ? "Signing in..." : "Sign In"}
                     </Button>
 
                 </form>
+                {message && (
+                    <p role="status">
+                        {message}
+                    </p>
+                )}
 
                 <p className="auth-footer">
                     Don't have an account? <a href="/register">Sign up</a>
@@ -87,7 +105,7 @@ When the user submits the form and login fails, setError() updates the error sta
             </div>
         </AuthLayout>
     );
-    
+
 } export default LoginPage;
 
 ///////
@@ -141,13 +159,13 @@ When the user submits the form and login fails, setError() updates the error sta
 // the shared structure and design around that content.
 
 
-/*children is not necessarily an object of a component. It's a 
-special React prop that contains whatever you place between the 
-component's opening and closing tags 
+/*children is not necessarily an object of a component. It's a
+special React prop that contains whatever you place between the
+component's opening and closing tags
 (text, HTML elements, or other components).*/
 
-/*FormInput) displays the value and tells the parent when it 
-changes. 
+/*FormInput) displays the value and tells the parent when it
+changes.
 This is called a controlled input.*/
 
 // NOTE:

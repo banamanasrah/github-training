@@ -1,57 +1,79 @@
-//remember bana em al bun : we created the context/
-/*Manages shared application state, such as authentication state.*/
+/*Manages shared application state, such as authentication state.
+ * This file exports ONLY the AuthProvider component so Vite Fast Refresh works.
+ * The AuthContext object lives in AuthContext.js
+ */
 
-import { createContext,useState,useEffect } from "react";
+import { useState, useEffect } from "react";
+import { AuthContext } from "./AuthContext.js";
 import {
   login as loginRequest,
-  register as registerRequest
+  register as registerRequest,
+  resetPassword as resetPasswordRequest,
+  forgotPassword as forgotPasswordRequest
 } from "../services/authService";
 
+export const AuthProvider = ({ children }) => {
 
-//bbnnbnn :AuthContext is the context object that we'll use to share authentication information across components.
-export const  AuthContext=createContext();
-
-export const AuthProvider =({children})=>{
-    
-   const [token, setToken] = useState(localStorage.getItem("token"));
+  const [token, setToken] = useState(localStorage.getItem("token"));
 //useState → tells React to rerender the component when the token changes.(change the UI according to need)
 
-useEffect(() => {
-  if (token) {
-    localStorage.setItem("token", token);
-  } else {
-    localStorage.removeItem("token");
-  }
-}, [token]);//dont' forget our useEffect will keep an eye on the changes of the dependency array(our token in our case)
+  useEffect(() => {
+    if (token) {
+      localStorage.setItem("token", token);
+    } else {
+      localStorage.removeItem("token");
+    }
+  }, [token]);//dont' forget our useEffect will keep an eye on the changes of the dependency array(our token in our case)
 
+  const loginUser = async (credentials) => {
+    const loginResponseData = await loginRequest(credentials);
+    setToken(loginResponseData.token);
+    return loginResponseData;
+  };
 
-const loginUser = async (credentials) => {
-  const loginResponseData = await loginRequest(credentials);
-  setToken(loginResponseData.token);
-  return loginResponseData;
+  const logoutUser = () => {
+    setToken(null);
+  };
+
+  //userData contains the user's firstname, lastname, email, and password.
+  const registerUser = async (userData) => {
+    const registerResponse = await registerRequest(userData);
+    setToken(registerResponse.token);
+    return registerResponse;
+  };
+
+ const forgotPasswordUser = async (email) => {
+  const forgotPasswordRequestResponse =
+    await forgotPasswordRequest(email);
+
+  return forgotPasswordRequestResponse;
 };
 
-const logoutUser=()=>{
-setToken(null);
-};
-//userData contains the user's firstname, lastname, email, and password.
-const registerUser = async (userData) => {
-  const registerResponse = await registerRequest(userData);
-  setToken(registerResponse.token);
-  return registerResponse;
+const resetPasswordUser = async (resetToken, newPassword) => {
+  const resetPasswordResponse =
+    await resetPasswordRequest(resetToken, newPassword);
+
+  return resetPasswordResponse;
 };
 
-//what is point of AuthContext.Provider ?it's to give all those stuff we wrote here to the childerns ->
-//the childrens here are the app commponent +all what's inside it 
-    return (
-        //this will mean alow access to those inside value 
-        <AuthContext.Provider value={{ token, loginUser, registerUser, logoutUser }}>
-         {children}
-        </AuthContext.Provider>
-    );
-}
-
-
+  //what is point of AuthContext.Provider ?it's to give all those stuff we wrote here to the childerns ->
+  //the childrens here are the app commponent +all what's inside it
+  return (
+    //this will mean alow access to those inside value
+    <AuthContext.Provider
+      value={{
+        token,
+        loginUser,
+        registerUser,
+        logoutUser,
+        resetPasswordUser,
+        forgotPasswordUser
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
 
 
 
