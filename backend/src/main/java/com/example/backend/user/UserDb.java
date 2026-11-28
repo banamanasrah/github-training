@@ -18,7 +18,7 @@ import java.util.List;
 @Builder
 @Entity
 @NoArgsConstructor
-@Table(name="_user")
+@Table(name = "_user")
 public class UserDb implements UserDetails {
 
     @Id
@@ -27,6 +27,7 @@ public class UserDb implements UserDetails {
     private String firstname;
     private String lastname;
     private String pass;
+    @Column(nullable = false, unique = true)
     private String email;
 
     @Enumerated(EnumType.STRING)
