@@ -20,7 +20,7 @@ function Shelf({ books }) {
         ))}
       </div>
 
-      <div className="shelf-board h-8 w-full" />
+     <div className="shelf-board h-8 w-full shadow-[0_8px_12px_-4px_rgba(0,0,0,0.45)]" />
     </section>
   );
 }

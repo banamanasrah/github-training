@@ -10,11 +10,12 @@ function AuthLayout({
   text = "Save books, plan visits and keep a shelf that's all yours.",
 }) {
   return (
-    <main className="auth-page theme-rose">
+    // no theme class here: the theme comes from <html> (set by the theme switcher)
+    <main className="auth-page">
       <div className="auth-content">
 
         <header className="auth-brand">
-          <h1>The Night Shelf</h1>
+          <h1>The Shelf</h1>
           <p>Your little reading corner</p>
         </header>
 
@@ -23,6 +24,15 @@ function AuthLayout({
         </section>
 
         <div className="auth-plaid-panel" aria-hidden="true">
+
+          {/* two books sticking out of the folder (the later one is in front) */}
+          <div className="plaid-book plaid-book--back">
+            <div className="plaid-book-pages"></div>
+          </div>
+          <div className="plaid-book plaid-book--front">
+            <div className="plaid-book-pages"></div>
+          </div>
+
           <div className="plaid-note">
             <span className="plaid-note-eyebrow">{eyebrow}</span>
             <h2 className="plaid-note-title">{heading}</h2>
@@ -34,7 +44,11 @@ function AuthLayout({
     </main>
   );
 }
+
 export default AuthLayout;
+
+
+
 /////////////
 //Note:This creates the decorative plaid design.
 //aria-hidden="true" tells screen readers to ignore this element because it's purely decorative.

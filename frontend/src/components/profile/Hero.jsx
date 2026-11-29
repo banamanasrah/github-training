@@ -12,9 +12,9 @@ function Hero( ) {
   return (
    <section className="flex min-h-[60vh] flex-col items-center justify-center gap-6 pt-28 pb-8 text-center">
 
-      <span className="font-serif text-2xl italic">
-        The Night Shelf
-      </span>
+  <p className="pointer-events-none absolute left-1/2 top-6 hidden -translate-x-1/2 font-serif text-3xl italic lg:block">
+    The Shelf
+</p>
 
      <h1 className="heading-display text-6xl leading-none md:text-8xl">
         Your Book Corner

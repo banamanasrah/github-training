@@ -3,66 +3,66 @@
  * The AuthContext object lives in AuthContext.js
  */
 
-
 import { useState, useEffect } from "react";
 import { AuthContext } from "./AuthContext.js";
+
 import {
   login as loginRequest,
   register as registerRequest,
   resetPassword as resetPasswordRequest,
-  forgotPassword as forgotPasswordRequest
+  forgotPassword as forgotPasswordRequest,
 } from "../services/authService";
 
-
 export const AuthProvider = ({ children }) => {
+  // Store the authentication token
+  const [token, setToken] = useState(() =>
+    localStorage.getItem("token")
+  );
 
-  const [token, setToken] = useState(localStorage.getItem("token"));
-//useState → tells React to rerender the component when the token changes.(change the UI according to need)
-const isAuthenticated = Boolean(token);
+  // Check whether the user is authenticated
+  const isAuthenticated = Boolean(token);
 
+  // Keep localStorage synchronized with the token state
   useEffect(() => {
     if (token) {
       localStorage.setItem("token", token);
     } else {
       localStorage.removeItem("token");
     }
-  }, [token]);//dont' forget our useEffect will keep an eye on the changes of the dependency array(our token in our case)
+  }, [token]);
 
+  // Login
   const loginUser = async (credentials) => {
     const loginResponseData = await loginRequest(credentials);
     setToken(loginResponseData.token);
     return loginResponseData;
   };
 
+  // Logout
   const logoutUser = () => {
     setToken(null);
   };
 
-  //userData contains the user's firstname, lastname, email, and password.
+  // Register
   const registerUser = async (userData) => {
     const registerResponse = await registerRequest(userData);
     setToken(registerResponse.token);
     return registerResponse;
   };
 
- const forgotPasswordUser = async (email) => {
-  const forgotPasswordRequestResponse =
-    await forgotPasswordRequest(email);
+  // Forgot password
+  const forgotPasswordUser = async (email) => {
+    const response = await forgotPasswordRequest(email);
+    return response;
+  };
 
-  return forgotPasswordRequestResponse;
-};
+  // Reset password
+  const resetPasswordUser = async (resetToken, newPassword) => {
+    const response = await resetPasswordRequest(resetToken, newPassword);
+    return response;
+  };
 
-const resetPasswordUser = async (resetToken, newPassword) => {
-  const resetPasswordResponse =
-    await resetPasswordRequest(resetToken, newPassword);
-
-  return resetPasswordResponse;
-};
-
-  //what is point of AuthContext.Provider ?it's to give all those stuff we wrote here to the childerns ->
-  //the childrens here are the app commponent +all what's inside it
   return (
-    //this will mean alow access to those inside value
     <AuthContext.Provider
       value={{
         token,
@@ -71,15 +71,13 @@ const resetPasswordUser = async (resetToken, newPassword) => {
         registerUser,
         logoutUser,
         resetPasswordUser,
-        forgotPasswordUser
+        forgotPasswordUser,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
 };
-
-
 
 
 

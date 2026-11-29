@@ -59,7 +59,7 @@ function RegisterPage() {
         <h2 className="auth-title">Create Account</h2>
 
         <p className="auth-description">
-          Join The Night Shelf and discover your next favorite book.
+          Join The Shelf and discover your next favorite book.
         </p>
 
         <form className="auth-form" onSubmit={handleSubmit}>

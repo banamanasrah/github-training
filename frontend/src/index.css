@@ -9,7 +9,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system: "The Night Shelf" — an all-black reading room.
+ * Design system: "The Shelf" — an all-black reading room.
  * Near-black walls, warm paper-white type, a single amber lamp accent,
  * and a palette of book-spine tones defined below as [data-tone] sets.
  *
@@ -118,23 +118,38 @@
   --feature-foreground: oklch(0.14 0.01 60);
 
   /* Plaid tokens (only drawn in the rose theme) */
-  --plaid-base: oklch(0.36 0.09 355);
-  --plaid-a: oklch(0.25 0.08 345);
-  --plaid-b: oklch(0.74 0.1 355);
-  --plaid-line: oklch(0.92 0.06 130);
+  /* Folder panel on the login pages: CLASSIC = brown tartan */
+  --plaid-base: oklch(0.5 0.065 60);
+  --plaid-a: oklch(0.27 0.035 50);
+  --plaid-b: oklch(0.66 0.06 70);
+  --plaid-line: oklch(0.9 0.04 85);
+  --plaid-twill: oklch(0 0 0 / 14%);
+  --plaid-angle-a: 90deg;
+  --plaid-angle-b: 0deg;
+  --folder-back: oklch(0.3 0.045 50);
+  --folder-book: oklch(0.56 0.14 40);
+  --folder-book-2: oklch(0.8 0.13 70);   /* the classic amber lamp yellow */
+
+  /* Login page pieces */
+  --field: oklch(0.1 0.004 60);
+  --card-shadow: 0 40px 80px -30px oklch(0 0 0 / 90%);
 
   --heading-family: "Instrument Serif", ui-serif, Georgia, serif;
 
   /* The reading lamp */
   --lamp: oklch(0.8 0.13 70);
   --lamp-foreground: oklch(0.14 0.01 60);
-  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
-      oklch(0.8 0.13 70 / 13%),
-      oklch(0.8 0.13 70 / 4%) 45%,
-      transparent 75%);
-  --gradient-ledge: linear-gradient(to bottom,
-      oklch(0.8 0.13 70 / 10%),
-      transparent 70%);
+  --gradient-lamp: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    oklch(0.8 0.13 70 / 13%),
+    oklch(0.8 0.13 70 / 4%) 45%,
+    transparent 75%
+  );
+  --gradient-ledge: linear-gradient(
+    to bottom,
+    oklch(0.8 0.13 70 / 10%),
+    transparent 70%
+  );
   --shadow-book: 0 30px 60px -20px oklch(0 0 0 / 80%), 0 0 0 1px oklch(1 0 0 / 6%);
   --shadow-spine: inset 2px 0 0 oklch(1 0 0 / 12%), inset -3px 0 6px oklch(0 0 0 / 35%);
 
@@ -178,10 +193,12 @@
   --lamp-foreground: oklch(0.18 0.03 355);
   --feature: oklch(0.81 0.09 350);
   --feature-foreground: oklch(0.2 0.03 355);
-  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
-      oklch(0.81 0.09 350 / 14%),
-      oklch(0.81 0.09 350 / 4%) 45%,
-      transparent 75%);
+  --gradient-lamp: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    oklch(0.81 0.09 350 / 14%),
+    oklch(0.81 0.09 350 / 4%) 45%,
+    transparent 75%
+  );
   --gradient-ledge: linear-gradient(to bottom, oklch(0.81 0.09 350 / 10%), transparent 70%);
 
   --wood: oklch(0.22 0.04 35);
@@ -197,93 +214,55 @@
 
   --heading-family: "Bricolage Grotesque", "Archivo", sans-serif;
 
+  /* Folder panel on the login pages: ROSE = plum tartan */
+  --plaid-base: oklch(0.36 0.09 355);
+  --plaid-a: oklch(0.25 0.08 345);
+  --plaid-b: oklch(0.74 0.1 355);
+  --plaid-line: oklch(0.92 0.06 130);
+  --plaid-twill: oklch(0 0 0 / 14%);
+  --plaid-angle-a: 90deg;
+  --plaid-angle-b: 0deg;
+  --folder-back: oklch(0.2 0.05 35);
+  --folder-book: oklch(0.78 0.1 355);
+  --folder-book-2: oklch(0.92 0.03 80);
+  --field: oklch(0.13 0.015 355);
+
   --plaid-image:
     repeating-linear-gradient(45deg, oklch(0 0 0 / 14%) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg,
+    repeating-linear-gradient(
+      90deg,
       transparent 0 22px,
       color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
       transparent 24px 40px,
       color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
       transparent 58px 74px,
-      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px),
-    repeating-linear-gradient(0deg,
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px
+    ),
+    repeating-linear-gradient(
+      0deg,
       transparent 0 22px,
       color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
       transparent 24px 40px,
       color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
       transparent 58px 74px,
-      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px);
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px
+    );
 }
 
-.theme-rose [data-tone="ember"] {
-  --spine-bg: oklch(0.78 0.1 355);
-  --spine-fg: oklch(0.22 0.04 355);
-}
-
-.theme-rose [data-tone="bone"] {
-  --spine-bg: oklch(0.94 0.02 80);
-  --spine-fg: oklch(0.25 0.05 35);
-}
-
-.theme-rose [data-tone="ink"] {
-  --spine-bg: oklch(0.2 0.03 355);
-  --spine-fg: oklch(0.81 0.09 350);
-}
-
-.theme-rose [data-tone="moss"] {
-  --spine-bg: oklch(0.36 0.1 355);
-  --spine-fg: oklch(0.92 0.04 80);
-}
-
-.theme-rose [data-tone="ocean"] {
-  --spine-bg: oklch(0.3 0.06 35);
-  --spine-fg: oklch(0.88 0.07 350);
-}
-
-.theme-rose [data-tone="rose"] {
-  --spine-bg: oklch(0.88 0.05 355);
-  --spine-fg: oklch(0.35 0.1 355);
-}
-
-.theme-rose [data-tone="mustard"] {
-  --spine-bg: oklch(0.86 0.04 70);
-  --spine-fg: oklch(0.3 0.06 35);
-}
-
-.theme-rose [data-tone="clay"] {
-  --spine-bg: oklch(0.5 0.08 35);
-  --spine-fg: oklch(0.95 0.02 80);
-}
-
-.theme-rose [data-tone="slate"] {
-  --spine-bg: oklch(0.45 0.07 355);
-  --spine-fg: oklch(0.95 0.02 80);
-}
-
-.theme-rose [data-tone="wine"] {
-  --spine-bg: oklch(0.28 0.08 355);
-  --spine-fg: oklch(0.88 0.07 350);
-}
-
-.theme-rose [data-tone="sky"] {
-  --spine-bg: oklch(0.9 0.04 130);
-  --spine-fg: oklch(0.3 0.08 355);
-}
-
-.theme-rose [data-tone="teal"] {
-  --spine-bg: oklch(0.62 0.11 355);
-  --spine-fg: oklch(0.97 0.01 80);
-}
-
-.theme-rose [data-tone="orange"] {
-  --spine-bg: oklch(0.68 0.08 40);
-  --spine-fg: oklch(0.2 0.03 35);
-}
-
-.theme-rose [data-tone="gold"] {
-  --spine-bg: oklch(0.4 0.06 50);
-  --spine-fg: oklch(0.9 0.05 80);
-}
+.theme-rose [data-tone="ember"]   { --spine-bg: oklch(0.78 0.1 355);  --spine-fg: oklch(0.22 0.04 355); }
+.theme-rose [data-tone="bone"]    { --spine-bg: oklch(0.94 0.02 80);  --spine-fg: oklch(0.25 0.05 35); }
+.theme-rose [data-tone="ink"]     { --spine-bg: oklch(0.2 0.03 355);  --spine-fg: oklch(0.81 0.09 350); }
+.theme-rose [data-tone="moss"]    { --spine-bg: oklch(0.36 0.1 355);  --spine-fg: oklch(0.92 0.04 80); }
+.theme-rose [data-tone="ocean"]   { --spine-bg: oklch(0.3 0.06 35);   --spine-fg: oklch(0.88 0.07 350); }
+.theme-rose [data-tone="rose"]    { --spine-bg: oklch(0.88 0.05 355); --spine-fg: oklch(0.35 0.1 355); }
+.theme-rose [data-tone="mustard"] { --spine-bg: oklch(0.86 0.04 70);  --spine-fg: oklch(0.3 0.06 35); }
+.theme-rose [data-tone="clay"]    { --spine-bg: oklch(0.5 0.08 35);   --spine-fg: oklch(0.95 0.02 80); }
+.theme-rose [data-tone="slate"]   { --spine-bg: oklch(0.45 0.07 355); --spine-fg: oklch(0.95 0.02 80); }
+.theme-rose [data-tone="wine"]    { --spine-bg: oklch(0.28 0.08 355); --spine-fg: oklch(0.88 0.07 350); }
+.theme-rose [data-tone="sky"]     { --spine-bg: oklch(0.9 0.04 130);  --spine-fg: oklch(0.3 0.08 355); }
+.theme-rose [data-tone="teal"]    { --spine-bg: oklch(0.62 0.11 355); --spine-fg: oklch(0.97 0.01 80); }
+.theme-rose [data-tone="orange"]  { --spine-bg: oklch(0.68 0.08 40);  --spine-fg: oklch(0.2 0.03 35); }
+.theme-rose [data-tone="gold"]    { --spine-bg: oklch(0.4 0.06 50);   --spine-fg: oklch(0.9 0.05 80); }
 
 /* ---------- Light theme: warm cream, plum text, rose pink ----------
    Applied through the theme button (class "theme-light" on <html>) */
@@ -314,10 +293,12 @@
   --lamp-foreground: oklch(0.98 0.01 80);
   --feature: oklch(0.55 0.13 355);
   --feature-foreground: oklch(0.98 0.01 80);
-  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
-      oklch(0.55 0.13 355 / 12%),
-      oklch(0.55 0.13 355 / 4%) 45%,
-      transparent 75%);
+  --gradient-lamp: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    oklch(0.55 0.13 355 / 12%),
+    oklch(0.55 0.13 355 / 4%) 45%,
+    transparent 75%
+  );
   --gradient-ledge: linear-gradient(to bottom, oklch(0.55 0.13 355 / 10%), transparent 70%);
 
   --heading-family: "Bricolage Grotesque", "Archivo", sans-serif;
@@ -333,78 +314,37 @@
   --wood: oklch(0.8 0.04 55);
   --wood-edge: oklch(0.88 0.03 60);
   --shelf-back: oklch(0.92 0.02 70);
+
+  /* Folder panel on the login pages: LIGHT = pink and beige diagonal tartan */
+  --plaid-base: oklch(0.95 0.015 20);
+  --plaid-a: oklch(0.78 0.04 55);
+  --plaid-b: oklch(0.88 0.06 5);
+  --plaid-line: oklch(0.72 0.035 60);
+  --plaid-twill: oklch(0.4 0.04 40 / 10%);
+  --plaid-angle-a: 45deg;
+  --plaid-angle-b: 135deg;
+  --folder-back: oklch(0.93 0.03 75);
+  --folder-book: oklch(0.55 0.13 355);
+  --folder-book-2: oklch(0.7 0.06 55);
+  --field: oklch(0.94 0.015 80);
+  --card-shadow: 0 30px 60px -30px oklch(0.25 0.05 355 / 35%);
 }
 
 /* ---------- Book spine palette ---------- */
-[data-tone="ember"] {
-  --spine-bg: oklch(0.56 0.2 32);
-  --spine-fg: oklch(0.96 0.02 85);
-}
-
-[data-tone="bone"] {
-  --spine-bg: oklch(0.92 0.025 85);
-  --spine-fg: oklch(0.2 0.01 60);
-}
-
-[data-tone="ink"] {
-  --spine-bg: oklch(0.18 0.01 60);
-  --spine-fg: oklch(0.82 0.11 80);
-}
-
-[data-tone="moss"] {
-  --spine-bg: oklch(0.36 0.07 155);
-  --spine-fg: oklch(0.92 0.04 120);
-}
-
-[data-tone="ocean"] {
-  --spine-bg: oklch(0.45 0.13 250);
-  --spine-fg: oklch(0.95 0.02 230);
-}
-
-[data-tone="rose"] {
-  --spine-bg: oklch(0.82 0.07 15);
-  --spine-fg: oklch(0.38 0.14 25);
-}
-
-[data-tone="mustard"] {
-  --spine-bg: oklch(0.78 0.14 85);
-  --spine-fg: oklch(0.22 0.03 60);
-}
-
-[data-tone="clay"] {
-  --spine-bg: oklch(0.6 0.12 45);
-  --spine-fg: oklch(0.95 0.02 80);
-}
-
-[data-tone="slate"] {
-  --spine-bg: oklch(0.55 0.015 250);
-  --spine-fg: oklch(0.97 0.005 250);
-}
-
-[data-tone="wine"] {
-  --spine-bg: oklch(0.32 0.1 15);
-  --spine-fg: oklch(0.88 0.06 40);
-}
-
-[data-tone="sky"] {
-  --spine-bg: oklch(0.85 0.05 220);
-  --spine-fg: oklch(0.3 0.08 250);
-}
-
-[data-tone="teal"] {
-  --spine-bg: oklch(0.48 0.08 195);
-  --spine-fg: oklch(0.95 0.03 180);
-}
-
-[data-tone="orange"] {
-  --spine-bg: oklch(0.72 0.17 55);
-  --spine-fg: oklch(0.2 0.02 50);
-}
-
-[data-tone="gold"] {
-  --spine-bg: oklch(0.68 0.1 80);
-  --spine-fg: oklch(0.18 0.02 70);
-}
+[data-tone="ember"]   { --spine-bg: oklch(0.56 0.2 32);   --spine-fg: oklch(0.96 0.02 85); }
+[data-tone="bone"]    { --spine-bg: oklch(0.92 0.025 85); --spine-fg: oklch(0.2 0.01 60); }
+[data-tone="ink"]     { --spine-bg: oklch(0.18 0.01 60);  --spine-fg: oklch(0.82 0.11 80); }
+[data-tone="moss"]    { --spine-bg: oklch(0.36 0.07 155); --spine-fg: oklch(0.92 0.04 120); }
+[data-tone="ocean"]   { --spine-bg: oklch(0.45 0.13 250); --spine-fg: oklch(0.95 0.02 230); }
+[data-tone="rose"]    { --spine-bg: oklch(0.82 0.07 15);  --spine-fg: oklch(0.38 0.14 25); }
+[data-tone="mustard"] { --spine-bg: oklch(0.78 0.14 85);  --spine-fg: oklch(0.22 0.03 60); }
+[data-tone="clay"]    { --spine-bg: oklch(0.6 0.12 45);   --spine-fg: oklch(0.95 0.02 80); }
+[data-tone="slate"]   { --spine-bg: oklch(0.55 0.015 250);--spine-fg: oklch(0.97 0.005 250); }
+[data-tone="wine"]    { --spine-bg: oklch(0.32 0.1 15);   --spine-fg: oklch(0.88 0.06 40); }
+[data-tone="sky"]     { --spine-bg: oklch(0.85 0.05 220); --spine-fg: oklch(0.3 0.08 250); }
+[data-tone="teal"]    { --spine-bg: oklch(0.48 0.08 195); --spine-fg: oklch(0.95 0.03 180); }
+[data-tone="orange"]  { --spine-bg: oklch(0.72 0.17 55);  --spine-fg: oklch(0.2 0.02 50); }
+[data-tone="gold"]    { --spine-bg: oklch(0.68 0.1 80);   --spine-fg: oklch(0.18 0.02 70); }
 
 @layer base {
   * {
@@ -459,11 +399,13 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(to right,
-        oklch(0 0 0 / 30%),
-        oklch(1 0 0 / 10%) 22%,
-        transparent 45%,
-        oklch(0 0 0 / 22%));
+    background: linear-gradient(
+      to right,
+      oklch(0 0 0 / 30%),
+      oklch(1 0 0 / 10%) 22%,
+      transparent 45%,
+      oklch(0 0 0 / 22%)
+    );
   }
 
   .bookcase {
@@ -496,51 +438,21 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 7%;
-    background: linear-gradient(to right,
-        oklch(0 0 0 / 28%),
-        oklch(1 0 0 / 10%) 55%,
-        transparent);
+    background: linear-gradient(
+      to right,
+      oklch(0 0 0 / 28%),
+      oklch(1 0 0 / 10%) 55%,
+      transparent
+    );
   }
 
   /* Typeface personalities for spines and covers */
-  .face-grotesk {
-    font-family: var(--font-sans);
-    font-weight: 900;
-    letter-spacing: -0.01em;
-  }
-
-  .face-wide {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-stretch: 125%;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .face-condensed {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    font-stretch: 62%;
-    text-transform: uppercase;
-  }
-
-  .face-serif {
-    font-family: var(--font-serif);
-    font-style: italic;
-    letter-spacing: 0.01em;
-  }
-
-  .face-display {
-    font-family: var(--font-display);
-    letter-spacing: 0.06em;
-  }
-
-  .face-mono {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
+  .face-grotesk { font-family: var(--font-sans); font-weight: 900; letter-spacing: -0.01em; }
+  .face-wide { font-family: var(--font-sans); font-weight: 600; font-stretch: 125%; letter-spacing: 0.04em; text-transform: uppercase; }
+  .face-condensed { font-family: var(--font-sans); font-weight: 800; font-stretch: 62%; text-transform: uppercase; }
+  .face-serif { font-family: var(--font-serif); font-style: italic; letter-spacing: 0.01em; }
+  .face-display { font-family: var(--font-display); letter-spacing: 0.06em; }
+  .face-mono { font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
 
   /* Section headings: serif italic in the classic room, chunky grotesk with a pink star in the rose room */
   .heading-display {
@@ -654,7 +566,6 @@
     text-transform: uppercase;
     transition: background 0.2s, border-color 0.2s;
   }
-
   .pill:hover {
     background: var(--paper);
     border-color: var(--foreground);
@@ -675,14 +586,8 @@
     outline: none;
     color: var(--foreground);
   }
-
-  .search-line::placeholder {
-    color: var(--muted-foreground);
-  }
-
-  .search-line:focus {
-    border-bottom-color: var(--foreground);
-  }
+  .search-line::placeholder { color: var(--muted-foreground); }
+  .search-line:focus { border-bottom-color: var(--foreground); }
 
   /* ----- Genre chips ----- */
   .chip {
@@ -698,12 +603,7 @@
     color: var(--muted-foreground);
     transition: all 0.2s;
   }
-
-  .chip:hover {
-    color: var(--foreground);
-    border-color: var(--foreground);
-  }
-
+  .chip:hover { color: var(--foreground); border-color: var(--foreground); }
   .chip[data-active="true"] {
     background: var(--foreground);
     color: var(--background);
@@ -718,8 +618,7 @@
     align-items: flex-end;
     gap: 1px;
     width: 100%;
-    padding: 16px 0 0;
-    /* room for the hover lift */
+    padding: 16px 0 0;          /* room for the hover lift */
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
@@ -727,16 +626,8 @@
     cursor: grab;
     touch-action: pan-x pan-y;
   }
-
-  .shelf-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .shelf-row.is-dragging {
-    cursor: grabbing;
-    user-select: none;
-  }
-
+  .shelf-row::-webkit-scrollbar { display: none; }
+  .shelf-row.is-dragging { cursor: grabbing; user-select: none; }
   .shelf-row:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: -2px;
@@ -764,7 +655,6 @@
     cursor: pointer;
     transition: transform 0.18s ease, filter 0.18s ease;
   }
-
   .spine-cover:hover,
   .spine-cover:focus-visible {
     transform: translateY(-10px);
@@ -787,13 +677,11 @@
     line-height: 1.5;
     pointer-events: none;
   }
-
   .book-tooltip__title {
     font-family: var(--font-title);
     font-size: 1rem;
     font-weight: 500;
   }
-
   .book-tooltip__author {
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -817,98 +705,43 @@
     text-transform: uppercase;
     box-shadow: 0 10px 30px -14px oklch(0 0 0 / 40%);
   }
+  .floating-pill--bottom { bottom: 1rem; left: 50%; transform: translateX(-50%); }
+  .floating-pill--top    { top: 0.75rem; right: 0.75rem; }
+  .floating-pill--corner { bottom: 1rem; right: 1rem; }
 
-  .floating-pill--bottom {
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .floating-pill--top {
-    top: 0.75rem;
-    right: 0.75rem;
-  }
-
-  .floating-pill--corner {
-    bottom: 1rem;
-    right: 1rem;
-  }
-
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
 @keyframes pull-out {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes drift-left {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-25%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
 }
 
 @keyframes drift-right {
-  from {
-    transform: translateX(-25%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
+  from { transform: translateX(-25%); }
+  to { transform: translateX(0); }
 }
 
 @keyframes caret-blink {
-
-  0%,
-  50% {
-    opacity: 1;
-  }
-
-  50.01%,
-  100% {
-    opacity: 0;
-  }
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
 }
 
 /* Respect the "reduce motion" setting */
 @media (prefers-reduced-motion: reduce) {
-  .hero-caret::after {
-    animation: none;
-  }
-
-  .spine-cover {
-    transition: none;
-  }
+  .hero-caret::after { animation: none; }
+  .spine-cover { transition: none; }
 }
 
 @utility animate-drift-left {
@@ -933,19 +766,13 @@
    ========================================================= */
 
 /* ========== RESET ========== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html,
-body {
+html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--background);
-  /* follows the active theme */
+  background: var(--background);   /* follows the active theme */
 }
 
 body {
@@ -954,50 +781,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#root {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  text-align: left;
-}
-
-a {
-  text-decoration: none;
-}
+#root { width: 100%; max-width: none; margin: 0; padding: 0; text-align: left; }
+a { text-decoration: none; }
 
 /* Only change from your original: inside a layer, so it no longer overrides
    the fonts of the home page buttons (.pill, .chip) */
 @layer base {
-
-  button,
-  input {
-    font: inherit;
-  }
+  button, input { font: inherit; }
 }
 
-::selection {
-  background: oklch(0.81 0.09 350);
-  color: oklch(0.18 0.03 355);
-}
+::selection { background: oklch(0.81 0.09 350); color: oklch(0.18 0.03 355); }
 
-/* ========== TOKENS ========== */
+/* ========== TOKENS ==========
+   Colors come from the active theme (classic, rose or light).
+   Only the fonts are defined here. */
 .auth-page {
-  --background: oklch(0.16 0.018 355);
-  --foreground: oklch(0.95 0.018 80);
-  --card: oklch(0.18 0.02 355);
-  --muted-foreground: oklch(0.72 0.03 350);
-  --input: oklch(0.95 0.018 80 / 22%);
-  --hairline: oklch(0.8 0.09 350 / 35%);
-  --lamp: oklch(0.81 0.09 350);
-  --lamp-foreground: oklch(0.18 0.03 355);
-  --wood: oklch(0.22 0.04 35);
-
-  --plaid-base: oklch(0.36 0.09 355);
-  --plaid-a: oklch(0.25 0.08 345);
-  --plaid-b: oklch(0.74 0.1 355);
-  --plaid-line: oklch(0.92 0.06 130);
-
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
@@ -1013,7 +811,7 @@ a {
   justify-content: center;
   padding: 40px 32px;
   background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, oklch(0.81 0.09 350 / 14%), transparent 75%),
+    var(--gradient-lamp),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -1031,26 +829,12 @@ a {
   align-items: center;
 }
 
-.auth-plaid-panel {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-}
-
-.auth-brand {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.auth-card {
-  grid-column: 2;
-  grid-row: 2;
-}
+.auth-plaid-panel { grid-column: 1; grid-row: 1 / span 2; }
+.auth-brand       { grid-column: 2; grid-row: 1; }
+.auth-card        { grid-column: 2; grid-row: 2; }
 
 /* ========== BRAND ========== */
-.auth-brand {
-  text-align: center;
-  margin-bottom: 28px;
-}
+.auth-brand { text-align: center; margin-bottom: 28px; }
 
 .auth-brand h1 {
   margin: 0 0 6px;
@@ -1077,7 +861,7 @@ a {
   background: var(--card);
   border: 1px solid var(--hairline);
   border-radius: 1.25rem;
-  box-shadow: 0 40px 80px -30px oklch(0 0 0 / 90%);
+  box-shadow: var(--card-shadow);
 }
 
 .auth-title {
@@ -1104,17 +888,9 @@ a {
 }
 
 /* ========== FORM ========== */
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+.auth-form { display: flex; flex-direction: column; gap: 20px; }
 
-.form-input {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.form-input { display: flex; flex-direction: column; gap: 8px; }
 
 .form-input label {
   font-family: var(--font-mono);
@@ -1130,7 +906,7 @@ a {
   padding: 0 20px;
   border: 1px solid var(--input);
   border-radius: 999px;
-  background: oklch(0.13 0.015 355);
+  background: var(--field);
   color: var(--foreground);
   font-size: 14px;
   outline: none;
@@ -1139,12 +915,10 @@ a {
 
 .form-input input:focus {
   border-color: var(--lamp);
-  box-shadow: 0 0 0 3px oklch(0.81 0.09 350 / 22%);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lamp) 22%, transparent);
 }
 
-.form-input input::placeholder {
-  color: var(--muted-foreground);
-}
+.form-input input::placeholder { color: var(--muted-foreground); }
 
 /* "Forgot password?" is a link directly inside the form */
 .auth-forgot {
@@ -1154,11 +928,7 @@ a {
   font-size: 12px;
   color: var(--muted-foreground);
 }
-
-.auth-forgot:hover {
-  color: var(--lamp);
-  text-decoration: underline;
-}
+.auth-forgot:hover { color: var(--lamp); text-decoration: underline; }
 
 .auth-button {
   width: 100%;
@@ -1176,19 +946,9 @@ a {
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
 }
-
-.auth-button:hover {
-  opacity: 0.88;
-}
-
-.auth-button:active {
-  transform: translateY(1px);
-}
-
-.auth-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+.auth-button:hover { opacity: 0.88; }
+.auth-button:active { transform: translateY(1px); }
+.auth-button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .auth-footer {
   margin: 26px 0 0;
@@ -1196,58 +956,113 @@ a {
   font-size: 13px;
   color: var(--foreground);
 }
+.auth-footer a { color: var(--lamp); }
+.auth-footer a:hover { text-decoration: underline; }
 
-.auth-footer a {
-  color: var(--lamp);
-}
-
-.auth-footer a:hover {
-  text-decoration: underline;
-}
-
-/* ========== PLAID FOLDER (left) ========== */
+/* ========== PLAID FOLDER (left) ==========
+   Layers, back to front:
+   0 folder back with the tab  ->  1 book  ->  2 plaid front  ->  3 text note
+   The book sits BEHIND the plaid front, so it looks like it is inside the folder. */
 .auth-plaid-panel {
   position: relative;
+  isolation: isolate;
   align-self: center;
-  /* no more stretching to the card's height */
   width: 100%;
   max-width: 480px;
-  height: 400px;
-  /* change this number to resize the folder */
+  height: 400px;             /* change this number to resize the folder */
   justify-self: center;
 }
 
-/* folder tab */
+/* folder back with the sloped tab */
 .auth-plaid-panel::before {
   content: "";
   position: absolute;
+  z-index: 0;
   top: 0;
   left: 0;
-  width: 40%;
-  height: 56px;
-  background: var(--wood);
-  border-radius: 1.25rem 1.25rem 0 0;
+  width: 32%;
+  height: 64px;
+  background: var(--folder-back);
+  border-radius: 1.25rem 3rem 0 0 / 1.25rem 100% 0 0;
 }
 
-/* plaid fabric */
+/* Two books standing inside the folder, like in a pouch.
+   Only their top part shows, because the plaid front covers the rest.
+   The one that comes later in the HTML is in front. */
+.plaid-book {
+  position: absolute;
+  z-index: 1;
+  width: 150px;              /* book size */
+  height: 240px;
+  border-radius: 6px 12px 12px 6px;
+  box-shadow:
+    10px 14px 24px oklch(0 0 0 / 35%),
+    inset 6px 0 0 oklch(1 0 0 / 14%),
+    inset -4px 0 8px oklch(0 0 0 / 25%);
+}
+
+/* back book, tilted left */
+.plaid-book--back {
+  top: -60px;                /* more negative = sticks out more */
+  left: 36%;
+  background: var(--folder-book-2);
+  transform: rotate(-4deg);
+}
+
+/* front book, tilted right */
+.plaid-book--front {
+  top: -38px;                /* more negative = sticks out more */
+  right: 11%;
+  background: var(--folder-book);
+  transform: rotate(5deg);
+}
+
+/* title lines on the covers */
+.plaid-book::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  width: 55%;
+  height: 3px;
+  border-radius: 2px;
+  background: oklch(1 0 0 / 60%);
+  box-shadow:
+    0 12px 0 oklch(1 0 0 / 35%),
+    0 24px 0 oklch(1 0 0 / 35%);
+}
+
+/* page edges on the right side of each book */
+.plaid-book-pages {
+  position: absolute;
+  top: 6px;
+  right: -7px;
+  width: 7px;
+  height: calc(100% - 12px);
+  background: oklch(0.93 0.02 80);
+  border-radius: 0 3px 3px 0;
+}
+
+/* plaid front of the folder */
 .auth-plaid-panel::after {
   content: "";
   position: absolute;
   inset: 32px 0 0 0;
-  z-index: 0;
+  z-index: 2;
   border-radius: 1.25rem;
+  border-top: 5px solid var(--folder-back);
   box-shadow: 0 30px 60px -20px oklch(0 0 0 / 80%);
   background-color: var(--plaid-base);
   background-image:
-    repeating-linear-gradient(45deg, oklch(0 0 0 / 14%) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg,
+    repeating-linear-gradient(45deg, var(--plaid-twill) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(var(--plaid-angle-a),
       transparent 0 22px,
       color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
       transparent 24px 40px,
       color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
       transparent 58px 74px,
       color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px),
-    repeating-linear-gradient(0deg,
+    repeating-linear-gradient(var(--plaid-angle-b),
       transparent 0 22px,
       color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
       transparent 24px 40px,
@@ -1256,16 +1071,15 @@ a {
       color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px);
 }
 
-/* dark text box on top of the plaid */
+/* text box on top of the plaid */
 .plaid-note {
   position: absolute;
-  z-index: 2;
-  /* sits above the plaid */
+  z-index: 3;                /* sits above the plaid */
   left: 24px;
   right: 24px;
   bottom: 24px;
   padding: 22px 26px;
-  background: oklch(0.16 0.02 355 / 92%);
+  background: color-mix(in oklab, var(--card) 92%, transparent);
   border-radius: 1.25rem;
   color: var(--foreground);
 }
@@ -1306,27 +1120,11 @@ a {
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 900px) {
-  .auth-page {
-    padding: 24px 16px;
-  }
-
-  .auth-content {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 460px;
-  }
-
-  .auth-plaid-panel {
-    display: none;
-  }
-
-  .auth-brand,
-  .auth-card {
-    grid-column: 1;
-  }
-
-  .auth-card {
-    padding: 32px 24px;
-  }
+  .auth-page { padding: 24px 16px; }
+  .auth-content { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+  .auth-plaid-panel { display: none; }
+  .auth-brand, .auth-card { grid-column: 1; }
+  .auth-card { padding: 32px 24px; }
 }
 
 
@@ -1359,6 +1157,10 @@ a {
 
 .auth-error {
   color: #f29aab;
+}
+
+.theme-light .auth-error {
+  color: oklch(0.5 0.17 20);
 }
 
 .auth-success {
