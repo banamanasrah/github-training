@@ -3,6 +3,7 @@
  * The AuthContext object lives in AuthContext.js
  */
 
+
 import { useState, useEffect } from "react";
 import { AuthContext } from "./AuthContext.js";
 import {
@@ -12,10 +13,12 @@ import {
   forgotPassword as forgotPasswordRequest
 } from "../services/authService";
 
+
 export const AuthProvider = ({ children }) => {
 
   const [token, setToken] = useState(localStorage.getItem("token"));
 //useState → tells React to rerender the component when the token changes.(change the UI according to need)
+const isAuthenticated = Boolean(token);
 
   useEffect(() => {
     if (token) {
@@ -63,6 +66,7 @@ const resetPasswordUser = async (resetToken, newPassword) => {
     <AuthContext.Provider
       value={{
         token,
+        isAuthenticated,
         loginUser,
         registerUser,
         logoutUser,
