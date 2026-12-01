@@ -1,111 +1,1382 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in index.html.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@custom-variant dark (&:is(.dark *));
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/*
+ * Design system: "The Night Shelf" — an all-black reading room.
+ * Near-black walls, warm paper-white type, a single amber lamp accent,
+ * and a palette of book-spine tones defined below as [data-tone] sets.
+ *
+ * Themes:
+ *   default       the dark amber room
+ *   .theme-rose   black room, pink, cocoa and cream
+ *   .theme-light  warm cream, plum text and rose pink
+ */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@theme inline {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-display: "Bebas Neue", "Archivo", sans-serif;
+  --font-title: "Cormorant Garamond", "Instrument Serif", ui-serif, Georgia, serif;
+  --font-heading: var(--heading-family);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-lamp: var(--lamp);
+  --color-lamp-foreground: var(--lamp-foreground);
+  --color-hairline: var(--hairline);
+  --color-wood: var(--wood);
+  --color-feature: var(--feature);
+  --color-feature-foreground: var(--feature-foreground);
+  --color-volume: var(--volume);
+  --color-paper: var(--paper);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root,
+.dark {
+  --radius: 0.125rem;
+  --background: oklch(0.12 0.004 60);
+  --foreground: oklch(0.93 0.015 80);
+  --card: oklch(0.16 0.005 60);
+  --card-foreground: oklch(0.93 0.015 80);
+  --popover: oklch(0.14 0.005 60);
+  --popover-foreground: oklch(0.93 0.015 80);
+  --primary: oklch(0.93 0.015 80);
+  --primary-foreground: oklch(0.12 0.004 60);
+  --secondary: oklch(0.2 0.006 60);
+  --secondary-foreground: oklch(0.93 0.015 80);
+  --muted: oklch(0.19 0.005 60);
+  --muted-foreground: oklch(0.64 0.012 75);
+  --accent: oklch(0.22 0.008 60);
+  --accent-foreground: oklch(0.93 0.015 80);
+  --destructive: oklch(0.62 0.19 30);
+  --destructive-foreground: oklch(0.97 0.01 80);
+  --border: oklch(0.93 0.015 80 / 16%);
+  --input: oklch(0.93 0.015 80 / 22%);
+  --ring: oklch(0.78 0.13 70);
+  --hairline: oklch(0.93 0.015 80 / 28%);
+
+  /* Home page extras (dark defaults so the utilities never break) */
+  --volume: oklch(0.8 0.13 70);
+  --paper: oklch(0.16 0.005 60);
+  --shelf-ledge-top: oklch(0.27 0.01 50);
+  --shelf-ledge-bottom: oklch(0.11 0.006 50);
+  --shelf-shadow: oklch(0 0 0 / 60%);
+
+  /* The bookcase */
+  --wood: oklch(0.17 0.008 50);
+  --wood-edge: oklch(0.27 0.01 50);
+  --shelf-back: oklch(0.06 0.002 60);
+  --gradient-board: linear-gradient(to bottom, var(--wood-edge), var(--wood) 45%, oklch(0.11 0.006 50));
+  --shadow-compartment: inset 0 22px 26px -14px oklch(0 0 0 / 90%), inset 0 -10px 18px -12px oklch(0 0 0 / 70%);
+  --shadow-case: 0 40px 80px -30px oklch(0 0 0 / 90%), 0 0 0 1px oklch(1 0 0 / 5%);
+
+  /* Featured (sample book) card */
+  --feature: oklch(0.8 0.13 70);
+  --feature-foreground: oklch(0.14 0.01 60);
+
+  /* Plaid tokens (only drawn in the rose theme) */
+  --plaid-base: oklch(0.36 0.09 355);
+  --plaid-a: oklch(0.25 0.08 345);
+  --plaid-b: oklch(0.74 0.1 355);
+  --plaid-line: oklch(0.92 0.06 130);
+
+  --heading-family: "Instrument Serif", ui-serif, Georgia, serif;
+
+  /* The reading lamp */
+  --lamp: oklch(0.8 0.13 70);
+  --lamp-foreground: oklch(0.14 0.01 60);
+  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
+      oklch(0.8 0.13 70 / 13%),
+      oklch(0.8 0.13 70 / 4%) 45%,
+      transparent 75%);
+  --gradient-ledge: linear-gradient(to bottom,
+      oklch(0.8 0.13 70 / 10%),
+      transparent 70%);
+  --shadow-book: 0 30px 60px -20px oklch(0 0 0 / 80%), 0 0 0 1px oklch(1 0 0 / 6%);
+  --shadow-spine: inset 2px 0 0 oklch(1 0 0 / 12%), inset -3px 0 6px oklch(0 0 0 / 35%);
+
+  --chart-1: oklch(0.8 0.13 70);
+  --chart-2: oklch(0.6 0.12 160);
+  --chart-3: oklch(0.55 0.15 30);
+  --chart-4: oklch(0.7 0.08 230);
+  --chart-5: oklch(0.85 0.03 80);
+  --sidebar: oklch(0.14 0.005 60);
+  --sidebar-foreground: oklch(0.93 0.015 80);
+  --sidebar-primary: oklch(0.8 0.13 70);
+  --sidebar-primary-foreground: oklch(0.14 0.01 60);
+  --sidebar-accent: oklch(0.2 0.006 60);
+  --sidebar-accent-foreground: oklch(0.93 0.015 80);
+  --sidebar-border: oklch(0.93 0.015 80 / 14%);
+  --sidebar-ring: oklch(0.78 0.13 70);
+}
+
+/* ---------- Rose theme: black room, pink, cocoa and cream ---------- */
+.theme-rose {
+  --background: oklch(0.16 0.018 355);
+  --foreground: oklch(0.95 0.018 80);
+  --card: oklch(0.2 0.02 355);
+  --card-foreground: oklch(0.95 0.018 80);
+  --popover: oklch(0.18 0.02 355);
+  --popover-foreground: oklch(0.95 0.018 80);
+  --primary: oklch(0.95 0.018 80);
+  --primary-foreground: oklch(0.16 0.018 355);
+  --secondary: oklch(0.23 0.025 355);
+  --secondary-foreground: oklch(0.95 0.018 80);
+  --muted: oklch(0.22 0.02 355);
+  --muted-foreground: oklch(0.72 0.03 350);
+  --accent: oklch(0.25 0.03 355);
+  --accent-foreground: oklch(0.95 0.018 80);
+  --border: oklch(0.95 0.018 80 / 14%);
+  --input: oklch(0.95 0.018 80 / 22%);
+  --ring: oklch(0.8 0.09 350);
+  --hairline: oklch(0.8 0.09 350 / 35%);
+
+  --lamp: oklch(0.81 0.09 350);
+  --lamp-foreground: oklch(0.18 0.03 355);
+  --feature: oklch(0.81 0.09 350);
+  --feature-foreground: oklch(0.2 0.03 355);
+  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
+      oklch(0.81 0.09 350 / 14%),
+      oklch(0.81 0.09 350 / 4%) 45%,
+      transparent 75%);
+  --gradient-ledge: linear-gradient(to bottom, oklch(0.81 0.09 350 / 10%), transparent 70%);
+
+  --wood: oklch(0.22 0.04 35);
+  --wood-edge: oklch(0.32 0.05 35);
+  --shelf-back: oklch(0.1 0.012 355);
+
+  /* Home page pieces in rose */
+  --volume: oklch(0.81 0.09 350);
+  --paper: oklch(0.2 0.02 355);
+  --shelf-ledge-top: oklch(0.32 0.05 35);
+  --shelf-ledge-bottom: oklch(0.22 0.04 35);
+  --shelf-shadow: oklch(0 0 0 / 60%);
+
+  --heading-family: "Bricolage Grotesque", "Archivo", sans-serif;
+
+  --plaid-image:
+    repeating-linear-gradient(45deg, oklch(0 0 0 / 14%) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg,
+      transparent 0 22px,
+      color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
+      transparent 24px 40px,
+      color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
+      transparent 58px 74px,
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px),
+    repeating-linear-gradient(0deg,
+      transparent 0 22px,
+      color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
+      transparent 24px 40px,
+      color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
+      transparent 58px 74px,
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px);
+}
+
+.theme-rose [data-tone="ember"] {
+  --spine-bg: oklch(0.78 0.1 355);
+  --spine-fg: oklch(0.22 0.04 355);
+}
+
+.theme-rose [data-tone="bone"] {
+  --spine-bg: oklch(0.94 0.02 80);
+  --spine-fg: oklch(0.25 0.05 35);
+}
+
+.theme-rose [data-tone="ink"] {
+  --spine-bg: oklch(0.2 0.03 355);
+  --spine-fg: oklch(0.81 0.09 350);
+}
+
+.theme-rose [data-tone="moss"] {
+  --spine-bg: oklch(0.36 0.1 355);
+  --spine-fg: oklch(0.92 0.04 80);
+}
+
+.theme-rose [data-tone="ocean"] {
+  --spine-bg: oklch(0.3 0.06 35);
+  --spine-fg: oklch(0.88 0.07 350);
+}
+
+.theme-rose [data-tone="rose"] {
+  --spine-bg: oklch(0.88 0.05 355);
+  --spine-fg: oklch(0.35 0.1 355);
+}
+
+.theme-rose [data-tone="mustard"] {
+  --spine-bg: oklch(0.86 0.04 70);
+  --spine-fg: oklch(0.3 0.06 35);
+}
+
+.theme-rose [data-tone="clay"] {
+  --spine-bg: oklch(0.5 0.08 35);
+  --spine-fg: oklch(0.95 0.02 80);
+}
+
+.theme-rose [data-tone="slate"] {
+  --spine-bg: oklch(0.45 0.07 355);
+  --spine-fg: oklch(0.95 0.02 80);
+}
+
+.theme-rose [data-tone="wine"] {
+  --spine-bg: oklch(0.28 0.08 355);
+  --spine-fg: oklch(0.88 0.07 350);
+}
+
+.theme-rose [data-tone="sky"] {
+  --spine-bg: oklch(0.9 0.04 130);
+  --spine-fg: oklch(0.3 0.08 355);
+}
+
+.theme-rose [data-tone="teal"] {
+  --spine-bg: oklch(0.62 0.11 355);
+  --spine-fg: oklch(0.97 0.01 80);
+}
+
+.theme-rose [data-tone="orange"] {
+  --spine-bg: oklch(0.68 0.08 40);
+  --spine-fg: oklch(0.2 0.03 35);
+}
+
+.theme-rose [data-tone="gold"] {
+  --spine-bg: oklch(0.4 0.06 50);
+  --spine-fg: oklch(0.9 0.05 80);
+}
+
+/* ---------- Light theme: warm cream, plum text, rose pink ----------
+   Applied through the theme button (class "theme-light" on <html>) */
+.theme-light {
+  color-scheme: light;
+
+  --background: oklch(0.96 0.015 80);
+  --foreground: oklch(0.25 0.04 355);
+  --card: oklch(0.985 0.01 80);
+  --card-foreground: oklch(0.25 0.04 355);
+  --popover: oklch(0.985 0.01 80);
+  --popover-foreground: oklch(0.25 0.04 355);
+  --primary: oklch(0.25 0.04 355);
+  --primary-foreground: oklch(0.96 0.015 80);
+  --secondary: oklch(0.92 0.02 80);
+  --secondary-foreground: oklch(0.25 0.04 355);
+  --muted: oklch(0.92 0.02 80);
+  --muted-foreground: oklch(0.45 0.04 355);
+  --accent: oklch(0.9 0.03 355);
+  --accent-foreground: oklch(0.25 0.04 355);
+  --border: oklch(0.25 0.04 355 / 14%);
+  --input: oklch(0.25 0.04 355 / 22%);
+  --ring: oklch(0.55 0.13 355);
+  --hairline: oklch(0.45 0.1 355 / 30%);
+
+  /* the rose pink, deepened so it reads well on cream */
+  --lamp: oklch(0.55 0.13 355);
+  --lamp-foreground: oklch(0.98 0.01 80);
+  --feature: oklch(0.55 0.13 355);
+  --feature-foreground: oklch(0.98 0.01 80);
+  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
+      oklch(0.55 0.13 355 / 12%),
+      oklch(0.55 0.13 355 / 4%) 45%,
+      transparent 75%);
+  --gradient-ledge: linear-gradient(to bottom, oklch(0.55 0.13 355 / 10%), transparent 70%);
+
+  --heading-family: "Bricolage Grotesque", "Archivo", sans-serif;
+
+  /* home page pieces */
+  --volume: oklch(0.5 0.12 355);
+  --paper: oklch(0.985 0.01 80);
+  --shelf-ledge-top: oklch(0.82 0.05 55);
+  --shelf-ledge-bottom: oklch(0.62 0.06 45);
+  --shelf-shadow: oklch(0.25 0.05 35 / 30%);
+
+  /* bookcase */
+  --wood: oklch(0.8 0.04 55);
+  --wood-edge: oklch(0.88 0.03 60);
+  --shelf-back: oklch(0.92 0.02 70);
+}
+
+/* ---------- Book spine palette ---------- */
+[data-tone="ember"] {
+  --spine-bg: oklch(0.56 0.2 32);
+  --spine-fg: oklch(0.96 0.02 85);
+}
+
+[data-tone="bone"] {
+  --spine-bg: oklch(0.92 0.025 85);
+  --spine-fg: oklch(0.2 0.01 60);
+}
+
+[data-tone="ink"] {
+  --spine-bg: oklch(0.18 0.01 60);
+  --spine-fg: oklch(0.82 0.11 80);
+}
+
+[data-tone="moss"] {
+  --spine-bg: oklch(0.36 0.07 155);
+  --spine-fg: oklch(0.92 0.04 120);
+}
+
+[data-tone="ocean"] {
+  --spine-bg: oklch(0.45 0.13 250);
+  --spine-fg: oklch(0.95 0.02 230);
+}
+
+[data-tone="rose"] {
+  --spine-bg: oklch(0.82 0.07 15);
+  --spine-fg: oklch(0.38 0.14 25);
+}
+
+[data-tone="mustard"] {
+  --spine-bg: oklch(0.78 0.14 85);
+  --spine-fg: oklch(0.22 0.03 60);
+}
+
+[data-tone="clay"] {
+  --spine-bg: oklch(0.6 0.12 45);
+  --spine-fg: oklch(0.95 0.02 80);
+}
+
+[data-tone="slate"] {
+  --spine-bg: oklch(0.55 0.015 250);
+  --spine-fg: oklch(0.97 0.005 250);
+}
+
+[data-tone="wine"] {
+  --spine-bg: oklch(0.32 0.1 15);
+  --spine-fg: oklch(0.88 0.06 40);
+}
+
+[data-tone="sky"] {
+  --spine-bg: oklch(0.85 0.05 220);
+  --spine-fg: oklch(0.3 0.08 250);
+}
+
+[data-tone="teal"] {
+  --spine-bg: oklch(0.48 0.08 195);
+  --spine-fg: oklch(0.95 0.03 180);
+}
+
+[data-tone="orange"] {
+  --spine-bg: oklch(0.72 0.17 55);
+  --spine-fg: oklch(0.2 0.02 50);
+}
+
+[data-tone="gold"] {
+  --spine-bg: oklch(0.68 0.1 80);
+  --spine-fg: oklch(0.18 0.02 70);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--lamp);
+    color: var(--lamp-foreground);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+@layer components {
+  .bg-lamp-glow {
+    background-image: var(--gradient-lamp);
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  .bg-ledge {
+    background-image: var(--gradient-ledge);
+  }
+
+  .label-caps {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* A single book spine.
+     NOTE: container-type: size means every spine needs BOTH a width and a
+     height (set them inline), otherwise it collapses to 0. */
+  .spine {
+    position: relative;
+    container-type: size;
+    background-color: var(--spine-bg);
+    color: var(--spine-fg);
+    box-shadow: var(--shadow-spine);
+  }
+
+  .spine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to right,
+        oklch(0 0 0 / 30%),
+        oklch(1 0 0 / 10%) 22%,
+        transparent 45%,
+        oklch(0 0 0 / 22%));
+  }
+
+  .bookcase {
+    background-color: var(--wood);
+    box-shadow: var(--shadow-case);
+  }
+
+  .compartment {
+    background-color: var(--shelf-back);
+    box-shadow: var(--shadow-compartment);
+  }
+
+  .shelf-board {
+    background-image: var(--gradient-board);
+  }
+
+  .spine-text {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+  }
+
+  .book-cover {
+    background-color: var(--spine-bg);
+    color: var(--spine-fg);
+    box-shadow: var(--shadow-book);
+  }
+
+  .book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 7%;
+    background: linear-gradient(to right,
+        oklch(0 0 0 / 28%),
+        oklch(1 0 0 / 10%) 55%,
+        transparent);
+  }
+
+  /* Typeface personalities for spines and covers */
+  .face-grotesk {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .face-wide {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-stretch: 125%;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .face-condensed {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-stretch: 62%;
+    text-transform: uppercase;
+  }
+
+  .face-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+
+  .face-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+  }
+
+  .face-mono {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Section headings: serif italic in the classic room, chunky grotesk with a pink star in the rose room */
+  .heading-display {
+    font-family: var(--heading-family);
+    font-style: italic;
+  }
+
+  .theme-rose .heading-display,
+  .theme-light .heading-display {
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .theme-rose .heading-display::after,
+  .theme-light .heading-display::after {
+    content: "*";
+    color: var(--lamp);
+    font-size: 0.6em;
+    vertical-align: super;
+    margin-left: 0.04em;
+  }
+
+  /* Plaid ("carreaux") fabric, like a tartan folder. Only drawn in the rose theme. */
+  .theme-rose .plaid {
+    background-color: var(--plaid-base);
+    background-image: var(--plaid-image);
+  }
+
+  .theme-rose .plaid-frame {
+    border: 12px solid transparent;
+    background:
+      linear-gradient(var(--popover), var(--popover)) padding-box,
+      var(--plaid-image) border-box,
+      linear-gradient(var(--plaid-base), var(--plaid-base)) border-box;
+  }
+
+  .theme-rose [data-sonner-toast] {
+    border: 0 !important;
+    border-left: 14px solid transparent !important;
+    border-radius: 14px !important;
+    background:
+      linear-gradient(var(--popover), var(--popover)) padding-box,
+      var(--plaid-image) border-box,
+      linear-gradient(var(--plaid-base), var(--plaid-base)) border-box !important;
+    color: var(--popover-foreground) !important;
+    box-shadow: 0 0 0 1px var(--hairline), 0 20px 40px -18px oklch(0 0 0 / 80%) !important;
+  }
+
+  .theme-rose .rounded-cozy,
+  .theme-light .rounded-cozy {
+    border-radius: 1.25rem;
+  }
+
+  .shelf-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hairline) transparent;
+  }
+
+  /* =====================================================
+     HOME PAGE ("Welcome to my library")
+     ===================================================== */
+
+  /* ----- Hero ----- */
+  .hero-title {
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .hero-caret::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.9em;
+    margin-left: 0.06em;
+    vertical-align: -0.08em;
+    background: currentColor;
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .meta-volume {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--volume);
+  }
+
+  /* ----- Pill buttons (Recommend a book, Sign in, Create...) ----- */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: color-mix(in oklab, var(--paper) 55%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .pill:hover {
+    background: var(--paper);
+    border-color: var(--foreground);
+  }
+
+  /* ----- Search line ----- */
+  .search-line {
+    width: 100%;
+    max-width: 26rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+    text-align: center;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-size: 1rem;
+    padding: 0.4rem 0;
+    outline: none;
+    color: var(--foreground);
+  }
+
+  .search-line::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .search-line:focus {
+    border-bottom-color: var(--foreground);
+  }
+
+  /* ----- Genre chips ----- */
+  .chip {
+    flex: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    transition: all 0.2s;
+  }
+
+  .chip:hover {
+    color: var(--foreground);
+    border-color: var(--foreground);
+  }
+
+  .chip[data-active="true"] {
+    background: var(--foreground);
+    color: var(--background);
+    border-color: var(--foreground);
+  }
+
+  /* ----- Shelf (full-width row of spines + still ledge) -----
+     Full width of the screen, scrolled by the user only
+     (touch swipe, trackpad, mouse drag, keyboard). No auto-scroll. */
+  .shelf-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    width: 100%;
+    padding: 16px 0 0;
+    /* room for the hover lift */
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+  }
+
+  .shelf-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shelf-row.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .shelf-row:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  /* The ledge stays still while the books slide over it */
+  .shelf-ledge {
+    width: 100%;
+    height: 14px;
+    background: linear-gradient(to bottom, var(--shelf-ledge-top), var(--shelf-ledge-bottom));
+    box-shadow: 0 18px 28px -10px var(--shelf-shadow);
+  }
+
+  /* Full-bleed helper: use on a section that lives inside a centered
+     max-width container but must touch both screen edges */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  /* ----- Spine with a real cover image (use together with .spine) ----- */
+  .spine-cover {
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+
+  .spine-cover:hover,
+  .spine-cover:focus-visible {
+    transform: translateY(-10px);
+    filter: brightness(1.08);
+    z-index: 5;
+  }
+
+  /* ----- Book tooltip (fixed so the scrolling shelf never clips it) ----- */
+  .book-tooltip {
+    position: fixed;
+    z-index: 30;
+    min-width: 11rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--paper);
+    color: var(--foreground);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 14px 30px -12px oklch(0 0 0 / 35%);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+
+  .book-tooltip__title {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .book-tooltip__author {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ----- Floating UI (top bar, bottom pill, feedback button) ----- */
+  .floating-pill {
+    position: fixed;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--paper) 70%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 30px -14px oklch(0 0 0 / 40%);
+  }
+
+  .floating-pill--bottom {
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .floating-pill--top {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .floating-pill--corner {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
-body {
-  margin: 0;
+@keyframes pull-out {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes drift-right {
+  from {
+    transform: translateX(-25%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes caret-blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Respect the "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  .hero-caret::after {
+    animation: none;
+  }
+
+  .spine-cover {
+    transition: none;
+  }
+}
+
+@utility animate-drift-left {
+  animation: drift-left 90s linear infinite;
+}
+
+@utility animate-drift-right {
+  animation: drift-right 90s linear infinite;
+}
+
+@utility animate-pull-out {
+  animation: pull-out 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@utility animate-settle {
+  animation: settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+
+/* =========================================================
+   AUTH PAGES (login, register, forgot, reset)
+   ========================================================= */
+
+/* ========== RESET ========== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+html,
+body {
   margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--background);
+  /* follows the active theme */
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+body {
+  display: block;
+  font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Only change from your original: inside a layer, so it no longer overrides
+   the fonts of the home page buttons (.pill, .chip) */
+@layer base {
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+::selection {
+  background: oklch(0.81 0.09 350);
+  color: oklch(0.18 0.03 355);
+}
+
+/* ========== TOKENS ========== */
+.auth-page {
+  --background: oklch(0.16 0.018 355);
+  --foreground: oklch(0.95 0.018 80);
+  --card: oklch(0.18 0.02 355);
+  --muted-foreground: oklch(0.72 0.03 350);
+  --input: oklch(0.95 0.018 80 / 22%);
+  --hairline: oklch(0.8 0.09 350 / 35%);
+  --lamp: oklch(0.81 0.09 350);
+  --lamp-foreground: oklch(0.18 0.03 355);
+  --wood: oklch(0.22 0.04 35);
+
+  --plaid-base: oklch(0.36 0.09 355);
+  --plaid-a: oklch(0.25 0.08 345);
+  --plaid-b: oklch(0.74 0.1 355);
+  --plaid-line: oklch(0.92 0.06 130);
+
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-heading: "Bricolage Grotesque", "Archivo", sans-serif;
+}
+
+/* ========== PAGE LAYOUT ========== */
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, oklch(0.81 0.09 350 / 14%), transparent 75%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Two-column grid: plaid folder left, brand + card right */
+.auth-content {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-rows: auto auto;
+  column-gap: 64px;
+  align-content: center;
+  align-items: center;
+}
+
+.auth-plaid-panel {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.auth-brand {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.auth-card {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* ========== BRAND ========== */
+.auth-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-brand h1 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.auth-brand p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ========== CARD ========== */
+.auth-card {
+  width: 100%;
+  padding: 40px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 1.25rem;
+  box-shadow: 0 40px 80px -30px oklch(0 0 0 / 90%);
+}
+
+.auth-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.auth-title::after {
+  content: "*";
+  color: var(--lamp);
+  font-size: 0.6em;
+  vertical-align: super;
+  margin-left: 0.04em;
+}
+
+.auth-description {
+  margin: 0 0 28px;
+  font-size: 14px;
+  color: var(--foreground);
+}
+
+/* ========== FORM ========== */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-input label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.form-input input {
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--input);
+  border-radius: 999px;
+  background: oklch(0.13 0.015 355);
+  color: var(--foreground);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input input:focus {
+  border-color: var(--lamp);
+  box-shadow: 0 0 0 3px oklch(0.81 0.09 350 / 22%);
+}
+
+.form-input input::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* "Forgot password?" is a link directly inside the form */
+.auth-forgot {
+  align-self: flex-end;
+  margin-top: -6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.auth-forgot:hover {
+  color: var(--lamp);
+  text-decoration: underline;
+}
+
+.auth-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lamp);
+  color: var(--lamp-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.auth-button:hover {
+  opacity: 0.88;
+}
+
+.auth-button:active {
+  transform: translateY(1px);
+}
+
+.auth-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-footer {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--foreground);
+}
+
+.auth-footer a {
+  color: var(--lamp);
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ========== PLAID FOLDER (left) ========== */
+.auth-plaid-panel {
+  position: relative;
+  align-self: center;
+  /* no more stretching to the card's height */
+  width: 100%;
+  max-width: 480px;
+  height: 400px;
+  /* change this number to resize the folder */
+  justify-self: center;
+}
+
+/* folder tab */
+.auth-plaid-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 56px;
+  background: var(--wood);
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+
+/* plaid fabric */
+.auth-plaid-panel::after {
+  content: "";
+  position: absolute;
+  inset: 32px 0 0 0;
+  z-index: 0;
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 60px -20px oklch(0 0 0 / 80%);
+  background-color: var(--plaid-base);
+  background-image:
+    repeating-linear-gradient(45deg, oklch(0 0 0 / 14%) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg,
+      transparent 0 22px,
+      color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
+      transparent 24px 40px,
+      color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
+      transparent 58px 74px,
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px),
+    repeating-linear-gradient(0deg,
+      transparent 0 22px,
+      color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
+      transparent 24px 40px,
+      color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
+      transparent 58px 74px,
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px);
+}
+
+/* dark text box on top of the plaid */
+.plaid-note {
+  position: absolute;
+  z-index: 2;
+  /* sits above the plaid */
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  padding: 22px 26px;
+  background: oklch(0.16 0.02 355 / 92%);
+  border-radius: 1.25rem;
+  color: var(--foreground);
+}
+
+.plaid-note-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.plaid-note-title {
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.plaid-note-title::after {
+  content: "*";
+  color: var(--lamp);
+  font-size: 0.6em;
+  vertical-align: super;
+  margin-left: 0.04em;
+}
+
+.plaid-note-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .auth-page {
+    padding: 24px 16px;
+  }
+
+  .auth-content {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+  }
+
+  .auth-plaid-panel {
+    display: none;
+  }
+
+  .auth-brand,
+  .auth-card {
+    grid-column: 1;
+  }
+
+  .auth-card {
+    padding: 32px 24px;
+  }
+}
+
+
+/* ========== SINGLE-COLUMN AUTH PAGES ========== */
+
+.auth-content--single {
+  max-width: 460px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  justify-content: center;
+}
+
+.auth-content--single .auth-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.auth-content--single .auth-brand {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Additional spacing for authentication messages */
+
+.auth-message {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.auth-error {
+  color: #f29aab;
+}
+
+.auth-success {
+  color: var(--lamp);
+}
+
+/* Forgot password page footer spacing */
+
+.auth-back-link {
+  display: block;
+  margin-top: 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.auth-back-link:hover {
+  color: var(--lamp);
+  text-decoration: underline;
 }
