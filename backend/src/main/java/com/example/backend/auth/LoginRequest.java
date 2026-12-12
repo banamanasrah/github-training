@@ -7,17 +7,17 @@ import lombok.Builder;
 import lombok.Data;
 //import lombok.NoArgsConstructor;
 
-@Data 
-@Builder 
-@AllArgsConstructor 
-//@NoArgsConstructor 
+@Data
+@Builder
+@AllArgsConstructor
+//@NoArgsConstructor
 public class LoginRequest {
-    
-    @NotBlank 
+
+    @NotBlank
     private String password;
 
-    @NotBlank 
-    @Email 
+    @NotBlank
+    @Email
     private String email;
 
 }

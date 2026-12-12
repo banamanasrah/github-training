@@ -18,5 +18,5 @@ public class ResetPassword {
     private String newPassword;
 
 
-    
+
 }

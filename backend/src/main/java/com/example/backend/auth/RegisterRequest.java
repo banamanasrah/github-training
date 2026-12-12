@@ -8,12 +8,12 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Builder 
-@Data 
-@AllArgsConstructor 
-@NoArgsConstructor 
+@Builder
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class RegisterRequest {
-    
+
     @NotBlank
     private String firstname;
 
@@ -23,7 +23,7 @@ public class RegisterRequest {
     @NotBlank
      @Email
     private String email;
-    
+
     @Size(min=8,max=20)
     @NotBlank
     private String password;

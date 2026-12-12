@@ -31,10 +31,7 @@ public class PasswordResetTokenService {
         String token= generateResetToken();
 
         PasswordResetToken resetToken = passwordResetTokenRepository.findByUser(user)
-        .orElseGet(PasswordResetToken::new);//this is equivalent to the lambda function 
-        //.orElseGet(()->new PasswordResetToken());
-
-        //now I need to set the values of the diff fields :the id ,if it's used or not ....
+        .orElseGet(PasswordResetToken::new);
 
         resetToken.setUser(user);
         resetToken.setToken(token);
