@@ -9,7 +9,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
+import org.springframework.http.HttpMethod;
 import lombok.RequiredArgsConstructor;
 
 @Configuration
@@ -33,9 +33,9 @@ public class SecurityConfiguration {
                                                                 "/swagger-ui.html",
                                                                 "/v3/api-docs/**",
                                                                 "/api/v1/books/search",
-                                                        "/error"
-                                                        )
+                                                                "/error")
                                                 .permitAll()
+                                                .requestMatchers(HttpMethod.POST, "/api/v1/recommendations").permitAll()
                                                 .anyRequest().authenticated())
                                 .sessionManagement(session -> session
                                                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))

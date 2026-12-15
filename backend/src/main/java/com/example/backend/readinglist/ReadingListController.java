@@ -45,7 +45,7 @@ public class ReadingListController {
                 user
         );
     }
-
+/* 
 
     @GetMapping
     public List<ReadingListItemDTO> getReadingListItem(
@@ -53,7 +53,13 @@ public class ReadingListController {
     ){
         return readingListService.getReadingList(user);
     }
-
+*/
+@GetMapping
+public ResponseEntity<List<ReadingListItemDTO>> getReadingListItem(
+        @AuthenticationPrincipal UserDb user
+) {
+    return ResponseEntity.ok(readingListService.getReadingList(user));
+}
 
 
     @PatchMapping("/{itemId}")
