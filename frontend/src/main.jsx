@@ -13,11 +13,3 @@ createRoot(document.getElementById('root')).render(
     </AuthProvider>
   </StrictMode>,
 )
-/*StrictMode is a development-only tool, but it doesn't mean that the 
-whole 
-application is running in development mode.*/ 
-//StrictMode → helps detect potential problems.
-/*
-npm run dev → runs our Vite application in development mode.*/ 
-/*Since AuthProvider wraps App, all components rendered inside
- App can access the shared authentication data. */

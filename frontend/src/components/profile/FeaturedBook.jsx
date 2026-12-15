@@ -1,11 +1,4 @@
-/**
- * "Book of the month" feature card: text on the left, tilted 3D cover on the right.
- * Colors come from the theme (--feature), so it adapts to Classic, Rose and Light.
- *
- * Props:
- *   book           { title, author, year, score, tags, quote, tone }
- *   onAddToLibrary function called when "+ My library" is clicked (optional)
- */
+
 const SAMPLE_BOOK = {
     title: "Pride and Prejudice",
     author: "Jane Austen",
@@ -14,7 +7,7 @@ const SAMPLE_BOOK = {
     tags: ["november", "novel"],
     quote:
         "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
-    tone: "slate", // spine color from index.css: ember, bone, ink, moss, ocean, rose, ...
+    tone: "slate", 
 };
 
 const outlined =
@@ -28,13 +21,13 @@ function FeaturedBook({ book = SAMPLE_BOOK, onAddToLibrary }) {
             aria-labelledby="featured-title"
             className="grid items-center gap-8 rounded-[2rem] bg-feature px-6 py-10 text-feature-foreground md:grid-cols-[1fr_auto] md:gap-12 md:px-12 md:py-12"
         >
-            {/* Left: text */}
+            
             <div>
                 <p className="meta-label opacity-70">Sample book · Book of the month</p>
 
                 <h2
                     id="featured-title"
-                    className="mt-3 font-sans text-4xl font-black leading-[0.9] tracking-tighter md:text-6xl"
+                    className="heading-display not-italic mt-3 text-4xl font-black leading-[0.9] tracking-tighter md:text-6xl"
                 >
                     {book.title}
                 </h2>
@@ -54,7 +47,7 @@ function FeaturedBook({ book = SAMPLE_BOOK, onAddToLibrary }) {
                     ))}
                 </ul>
 
-                <blockquote className="mt-4 max-w-3xl font-serif text-xl italic leading-snug md:text-2xl">
+                <blockquote className="mt-4 max-w-3xl font-sans text-xl leading-snug md:text-2xl">
                     “{book.quote}”
                 </blockquote>
 
@@ -72,7 +65,7 @@ function FeaturedBook({ book = SAMPLE_BOOK, onAddToLibrary }) {
                 </div>
             </div>
 
-            {/* Right: tilted cover (decorative, the text is already on the left) */}
+          
             <div
                 aria-hidden="true"
                 data-tone={book.tone}
@@ -82,13 +75,13 @@ function FeaturedBook({ book = SAMPLE_BOOK, onAddToLibrary }) {
                     {book.author}
                 </span>
 
-                <span className="font-serif text-xl italic leading-tight md:text-2xl">
+                <span className="heading-display not-italic text-xl leading-tight md:text-2xl">
                     {book.title}
                 </span>
 
                 <span className="flex items-end justify-between">
-                    <span className="font-mono text-xs">{book.year}</span>
-                    <span className="font-serif text-3xl italic">T</span>
+                    <span className="font-sans text-xs">{book.year}</span>
+                    <span className="font-sans text-3xl">T</span>
                 </span>
             </div>
         </section>

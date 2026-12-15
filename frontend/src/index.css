@@ -20,11 +20,11 @@
  */
 
 @theme inline {
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Mono", ui-monospace, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
   --font-display: "Bebas Neue", "Archivo", sans-serif;
-  --font-title: "Cormorant Garamond", "Instrument Serif", ui-serif, Georgia, serif;
+  --font-title: "Instrument Serif", ui-serif, Georgia, serif;
   --font-heading: var(--heading-family);
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -73,7 +73,61 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
+html.theme-light-classic {
+  color-scheme: light;
 
+  /* White background and black text */
+  --background: #FFFFFF;
+  --foreground: #000000;
+
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+
+  /* Search field: warm cream with a soft tan border */
+  --search-field: #F7F1E8;
+  --search-field-border: #D2BFA3;
+
+  /* Dark chocolate is the main accent (text on it is white) */
+  --primary: #4E2F24;
+  --primary-foreground: #FFFFFF;
+  --feature: #4E2F24;
+  --feature-foreground: #FFFFFF;
+  --lamp: #4E2F24;
+  --lamp-foreground: #FFFFFF;
+  --volume: #4E2F24;
+  --ring: #4E2F24;
+
+  /* Soft muted gold for hover/highlights (text stays black) */
+  --accent: #EBDFC6;
+  --accent-foreground: #000000;
+
+  /* Neutral surfaces */
+  --secondary: #F5F5F5;
+  --secondary-foreground: #000000;
+  --muted: #F5F5F5;
+  --muted-foreground: #555555;
+
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --field: #FFFFFF;
+  --hairline: #E5E5E5;
+
+  /* Shelf colors: warm cream and tan instead of silver */
+  --paper: #FFFFFF;
+  --wood-edge: #F3E9DA;
+  --wood: #D9C3A5;
+  --shelf-back: #F5F5F5;
+  --shelf-ledge-top: #E6D5BC;
+  --shelf-ledge-bottom: #CDB594;
+  --shelf-shadow: rgb(0 0 0 / 10%);
+
+  /* Shelf board under the books: same smooth style as before, in brown tones */
+  --gradient-board: linear-gradient(to bottom, var(--wood-edge), var(--wood) 45%, #6B4A36);
+
+  --card-shadow: 0 20px 50px -25px rgb(0 0 0 / 12%);
+}
 :root,
 .dark {
   --radius: 0.125rem;
@@ -95,11 +149,11 @@
   --destructive-foreground: oklch(0.97 0.01 80);
   --border: oklch(0.93 0.015 80 / 16%);
   --input: oklch(0.93 0.015 80 / 22%);
-  --ring: oklch(0.78 0.13 70);
+  --ring: oklch(0.74 0.08 62);
   --hairline: oklch(0.93 0.015 80 / 28%);
 
   /* Home page extras (dark defaults so the utilities never break) */
-  --volume: oklch(0.8 0.13 70);
+  --volume: oklch(0.74 0.08 62);
   --paper: oklch(0.16 0.005 60);
   --shelf-ledge-top: oklch(0.27 0.01 50);
   --shelf-ledge-bottom: oklch(0.11 0.006 50);
@@ -114,7 +168,7 @@
   --shadow-case: 0 40px 80px -30px oklch(0 0 0 / 90%), 0 0 0 1px oklch(1 0 0 / 5%);
 
   /* Featured (sample book) card */
-  --feature: oklch(0.8 0.13 70);
+  --feature: oklch(0.74 0.08 62);
   --feature-foreground: oklch(0.14 0.01 60);
 
   /* Plaid tokens (only drawn in the rose theme) */
@@ -128,7 +182,11 @@
   --plaid-angle-b: 0deg;
   --folder-back: oklch(0.3 0.045 50);
   --folder-book: oklch(0.56 0.14 40);
-  --folder-book-2: oklch(0.8 0.13 70);   /* the classic amber lamp yellow */
+  --folder-book-2: oklch(0.74 0.08 62);
+  /* the classic caramel lamp */
+
+--search-field: #352D24;
+--search-field-border: #66523A;
 
   /* Login page pieces */
   --field: oklch(0.1 0.004 60);
@@ -137,35 +195,36 @@
   --heading-family: "Instrument Serif", ui-serif, Georgia, serif;
 
   /* The reading lamp */
-  --lamp: oklch(0.8 0.13 70);
+  --lamp: oklch(0.74 0.08 62);
   --lamp-foreground: oklch(0.14 0.01 60);
-  --gradient-lamp: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    oklch(0.8 0.13 70 / 13%),
-    oklch(0.8 0.13 70 / 4%) 45%,
-    transparent 75%
-  );
-  --gradient-ledge: linear-gradient(
-    to bottom,
-    oklch(0.8 0.13 70 / 10%),
-    transparent 70%
-  );
+  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
+      oklch(0.74 0.08 62 / 13%),
+      oklch(0.74 0.08 62 / 4%) 45%,
+      transparent 75%);
+  --gradient-ledge: linear-gradient(to bottom,
+      oklch(0.74 0.08 62 / 10%),
+      transparent 70%);
   --shadow-book: 0 30px 60px -20px oklch(0 0 0 / 80%), 0 0 0 1px oklch(1 0 0 / 6%);
-  --shadow-spine: inset 2px 0 0 oklch(1 0 0 / 12%), inset -3px 0 6px oklch(0 0 0 / 35%);
+  --shadow-spine:
+  inset 2px 0 0 oklch(1 0 0 / 12%),
+  inset 10px 0 10px -8px oklch(0 0 0 / 35%),
+  inset -10px 0 12px -6px oklch(0 0 0 / 55%),
+  inset 0 -12px 12px -8px oklch(0 0 0 / 35%);
 
-  --chart-1: oklch(0.8 0.13 70);
+  
+  --chart-1: oklch(0.74 0.08 62);
   --chart-2: oklch(0.6 0.12 160);
   --chart-3: oklch(0.55 0.15 30);
   --chart-4: oklch(0.7 0.08 230);
   --chart-5: oklch(0.85 0.03 80);
   --sidebar: oklch(0.14 0.005 60);
   --sidebar-foreground: oklch(0.93 0.015 80);
-  --sidebar-primary: oklch(0.8 0.13 70);
+  --sidebar-primary: oklch(0.74 0.08 62);
   --sidebar-primary-foreground: oklch(0.14 0.01 60);
   --sidebar-accent: oklch(0.2 0.006 60);
   --sidebar-accent-foreground: oklch(0.93 0.015 80);
   --sidebar-border: oklch(0.93 0.015 80 / 14%);
-  --sidebar-ring: oklch(0.78 0.13 70);
+  --sidebar-ring: oklch(0.74 0.08 62);
 }
 
 /* ---------- Rose theme: black room, pink, cocoa and cream ---------- */
@@ -193,13 +252,14 @@
   --lamp-foreground: oklch(0.18 0.03 355);
   --feature: oklch(0.81 0.09 350);
   --feature-foreground: oklch(0.2 0.03 355);
-  --gradient-lamp: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    oklch(0.81 0.09 350 / 14%),
-    oklch(0.81 0.09 350 / 4%) 45%,
-    transparent 75%
-  );
+  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
+      oklch(0.81 0.09 350 / 14%),
+      oklch(0.81 0.09 350 / 4%) 45%,
+      transparent 75%);
   --gradient-ledge: linear-gradient(to bottom, oklch(0.81 0.09 350 / 10%), transparent 70%);
+--search-field: #392B34;
+--search-field-border: #715365;
+
 
   --wood: oklch(0.22 0.04 35);
   --wood-edge: oklch(0.32 0.05 35);
@@ -229,40 +289,91 @@
 
   --plaid-image:
     repeating-linear-gradient(45deg, oklch(0 0 0 / 14%) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(
-      90deg,
+    repeating-linear-gradient(90deg,
       transparent 0 22px,
       color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
       transparent 24px 40px,
       color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
       transparent 58px 74px,
-      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px
-    ),
-    repeating-linear-gradient(
-      0deg,
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px),
+    repeating-linear-gradient(0deg,
       transparent 0 22px,
       color-mix(in oklab, var(--plaid-line) 70%, transparent) 22px 24px,
       transparent 24px 40px,
       color-mix(in oklab, var(--plaid-b) 55%, transparent) 40px 58px,
       transparent 58px 74px,
-      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px
-    );
+      color-mix(in oklab, var(--plaid-a) 75%, transparent) 74px 96px);
 }
 
-.theme-rose [data-tone="ember"]   { --spine-bg: oklch(0.78 0.1 355);  --spine-fg: oklch(0.22 0.04 355); }
-.theme-rose [data-tone="bone"]    { --spine-bg: oklch(0.94 0.02 80);  --spine-fg: oklch(0.25 0.05 35); }
-.theme-rose [data-tone="ink"]     { --spine-bg: oklch(0.2 0.03 355);  --spine-fg: oklch(0.81 0.09 350); }
-.theme-rose [data-tone="moss"]    { --spine-bg: oklch(0.36 0.1 355);  --spine-fg: oklch(0.92 0.04 80); }
-.theme-rose [data-tone="ocean"]   { --spine-bg: oklch(0.3 0.06 35);   --spine-fg: oklch(0.88 0.07 350); }
-.theme-rose [data-tone="rose"]    { --spine-bg: oklch(0.88 0.05 355); --spine-fg: oklch(0.35 0.1 355); }
-.theme-rose [data-tone="mustard"] { --spine-bg: oklch(0.86 0.04 70);  --spine-fg: oklch(0.3 0.06 35); }
-.theme-rose [data-tone="clay"]    { --spine-bg: oklch(0.5 0.08 35);   --spine-fg: oklch(0.95 0.02 80); }
-.theme-rose [data-tone="slate"]   { --spine-bg: oklch(0.45 0.07 355); --spine-fg: oklch(0.95 0.02 80); }
-.theme-rose [data-tone="wine"]    { --spine-bg: oklch(0.28 0.08 355); --spine-fg: oklch(0.88 0.07 350); }
-.theme-rose [data-tone="sky"]     { --spine-bg: oklch(0.9 0.04 130);  --spine-fg: oklch(0.3 0.08 355); }
-.theme-rose [data-tone="teal"]    { --spine-bg: oklch(0.62 0.11 355); --spine-fg: oklch(0.97 0.01 80); }
-.theme-rose [data-tone="orange"]  { --spine-bg: oklch(0.68 0.08 40);  --spine-fg: oklch(0.2 0.03 35); }
-.theme-rose [data-tone="gold"]    { --spine-bg: oklch(0.4 0.06 50);   --spine-fg: oklch(0.9 0.05 80); }
+.theme-rose [data-tone="ember"] {
+  --spine-bg: oklch(0.78 0.1 355);
+  --spine-fg: oklch(0.22 0.04 355);
+}
+
+.theme-rose [data-tone="bone"] {
+  --spine-bg: oklch(0.94 0.02 80);
+  --spine-fg: oklch(0.25 0.05 35);
+}
+
+.theme-rose [data-tone="ink"] {
+  --spine-bg: oklch(0.2 0.03 355);
+  --spine-fg: oklch(0.81 0.09 350);
+}
+
+.theme-rose [data-tone="moss"] {
+  --spine-bg: oklch(0.36 0.1 355);
+  --spine-fg: oklch(0.92 0.04 80);
+}
+
+.theme-rose [data-tone="ocean"] {
+  --spine-bg: oklch(0.3 0.06 35);
+  --spine-fg: oklch(0.88 0.07 350);
+}
+
+.theme-rose [data-tone="rose"] {
+  --spine-bg: oklch(0.88 0.05 355);
+  --spine-fg: oklch(0.35 0.1 355);
+}
+
+.theme-rose [data-tone="mustard"] {
+  --spine-bg: oklch(0.86 0.04 70);
+  --spine-fg: oklch(0.3 0.06 35);
+}
+
+.theme-rose [data-tone="clay"] {
+  --spine-bg: oklch(0.5 0.08 35);
+  --spine-fg: oklch(0.95 0.02 80);
+}
+
+.theme-rose [data-tone="slate"] {
+  --spine-bg: oklch(0.45 0.07 355);
+  --spine-fg: oklch(0.95 0.02 80);
+}
+
+.theme-rose [data-tone="wine"] {
+  --spine-bg: oklch(0.28 0.08 355);
+  --spine-fg: oklch(0.88 0.07 350);
+}
+
+.theme-rose [data-tone="sky"] {
+  --spine-bg: oklch(0.9 0.04 130);
+  --spine-fg: oklch(0.3 0.08 355);
+}
+
+.theme-rose [data-tone="teal"] {
+  --spine-bg: oklch(0.62 0.11 355);
+  --spine-fg: oklch(0.97 0.01 80);
+}
+
+.theme-rose [data-tone="orange"] {
+  --spine-bg: oklch(0.68 0.08 40);
+  --spine-fg: oklch(0.2 0.03 35);
+}
+
+.theme-rose [data-tone="gold"] {
+  --spine-bg: oklch(0.4 0.06 50);
+  --spine-fg: oklch(0.9 0.05 80);
+}
 
 /* ---------- Light theme: warm cream, plum text, rose pink ----------
    Applied through the theme button (class "theme-light" on <html>) */
@@ -288,17 +399,19 @@
   --ring: oklch(0.55 0.13 355);
   --hairline: oklch(0.45 0.1 355 / 30%);
 
+  --search-field: #F2E8EE;
+--search-field-border: #DDC9D4;
+
+
   /* the rose pink, deepened so it reads well on cream */
   --lamp: oklch(0.55 0.13 355);
   --lamp-foreground: oklch(0.98 0.01 80);
   --feature: oklch(0.55 0.13 355);
   --feature-foreground: oklch(0.98 0.01 80);
-  --gradient-lamp: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    oklch(0.55 0.13 355 / 12%),
-    oklch(0.55 0.13 355 / 4%) 45%,
-    transparent 75%
-  );
+  --gradient-lamp: radial-gradient(ellipse 70% 55% at 50% 0%,
+      oklch(0.55 0.13 355 / 12%),
+      oklch(0.55 0.13 355 / 4%) 45%,
+      transparent 75%);
   --gradient-ledge: linear-gradient(to bottom, oklch(0.55 0.13 355 / 10%), transparent 70%);
 
   --heading-family: "Bricolage Grotesque", "Archivo", sans-serif;
@@ -331,20 +444,75 @@
 }
 
 /* ---------- Book spine palette ---------- */
-[data-tone="ember"]   { --spine-bg: oklch(0.56 0.2 32);   --spine-fg: oklch(0.96 0.02 85); }
-[data-tone="bone"]    { --spine-bg: oklch(0.92 0.025 85); --spine-fg: oklch(0.2 0.01 60); }
-[data-tone="ink"]     { --spine-bg: oklch(0.18 0.01 60);  --spine-fg: oklch(0.82 0.11 80); }
-[data-tone="moss"]    { --spine-bg: oklch(0.36 0.07 155); --spine-fg: oklch(0.92 0.04 120); }
-[data-tone="ocean"]   { --spine-bg: oklch(0.45 0.13 250); --spine-fg: oklch(0.95 0.02 230); }
-[data-tone="rose"]    { --spine-bg: oklch(0.82 0.07 15);  --spine-fg: oklch(0.38 0.14 25); }
-[data-tone="mustard"] { --spine-bg: oklch(0.78 0.14 85);  --spine-fg: oklch(0.22 0.03 60); }
-[data-tone="clay"]    { --spine-bg: oklch(0.6 0.12 45);   --spine-fg: oklch(0.95 0.02 80); }
-[data-tone="slate"]   { --spine-bg: oklch(0.55 0.015 250);--spine-fg: oklch(0.97 0.005 250); }
-[data-tone="wine"]    { --spine-bg: oklch(0.32 0.1 15);   --spine-fg: oklch(0.88 0.06 40); }
-[data-tone="sky"]     { --spine-bg: oklch(0.85 0.05 220); --spine-fg: oklch(0.3 0.08 250); }
-[data-tone="teal"]    { --spine-bg: oklch(0.48 0.08 195); --spine-fg: oklch(0.95 0.03 180); }
-[data-tone="orange"]  { --spine-bg: oklch(0.72 0.17 55);  --spine-fg: oklch(0.2 0.02 50); }
-[data-tone="gold"]    { --spine-bg: oklch(0.68 0.1 80);   --spine-fg: oklch(0.18 0.02 70); }
+[data-tone="ember"] {
+  --spine-bg: oklch(0.56 0.2 32);
+  --spine-fg: oklch(0.96 0.02 85);
+}
+
+[data-tone="bone"] {
+  --spine-bg: oklch(0.92 0.025 85);
+  --spine-fg: oklch(0.2 0.01 60);
+}
+
+[data-tone="ink"] {
+  --spine-bg: oklch(0.18 0.01 60);
+  --spine-fg: oklch(0.82 0.11 80);
+}
+
+[data-tone="moss"] {
+  --spine-bg: oklch(0.36 0.07 155);
+  --spine-fg: oklch(0.92 0.04 120);
+}
+
+[data-tone="ocean"] {
+  --spine-bg: oklch(0.45 0.13 250);
+  --spine-fg: oklch(0.95 0.02 230);
+}
+
+[data-tone="rose"] {
+  --spine-bg: oklch(0.82 0.07 15);
+  --spine-fg: oklch(0.38 0.14 25);
+}
+
+[data-tone="mustard"] {
+  --spine-bg: oklch(0.78 0.14 85);
+  --spine-fg: oklch(0.22 0.03 60);
+}
+
+[data-tone="clay"] {
+  --spine-bg: oklch(0.6 0.12 45);
+  --spine-fg: oklch(0.95 0.02 80);
+}
+
+[data-tone="slate"] {
+  --spine-bg: oklch(0.55 0.015 250);
+  --spine-fg: oklch(0.97 0.005 250);
+}
+
+[data-tone="wine"] {
+  --spine-bg: oklch(0.32 0.1 15);
+  --spine-fg: oklch(0.88 0.06 40);
+}
+
+[data-tone="sky"] {
+  --spine-bg: oklch(0.85 0.05 220);
+  --spine-fg: oklch(0.3 0.08 250);
+}
+
+[data-tone="teal"] {
+  --spine-bg: oklch(0.48 0.08 195);
+  --spine-fg: oklch(0.95 0.03 180);
+}
+
+[data-tone="orange"] {
+  --spine-bg: oklch(0.72 0.17 55);
+  --spine-fg: oklch(0.2 0.02 50);
+}
+
+[data-tone="gold"] {
+  --spine-bg: oklch(0.68 0.1 80);
+  --spine-fg: oklch(0.18 0.02 70);
+}
 
 @layer base {
   * {
@@ -392,21 +560,21 @@
     background-color: var(--spine-bg);
     color: var(--spine-fg);
     box-shadow: var(--shadow-spine);
+    border-radius: 3px;
   }
 
-  .spine::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      to right,
+ .spine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(to right,
       oklch(0 0 0 / 30%),
       oklch(1 0 0 / 10%) 22%,
       transparent 45%,
-      oklch(0 0 0 / 22%)
-    );
-  }
+      oklch(0 0 0 / 22%));
+}
 
   .bookcase {
     background-color: var(--wood);
@@ -438,21 +606,53 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 7%;
-    background: linear-gradient(
-      to right,
-      oklch(0 0 0 / 28%),
-      oklch(1 0 0 / 10%) 55%,
-      transparent
-    );
+    background: linear-gradient(to right,
+        oklch(0 0 0 / 28%),
+        oklch(1 0 0 / 10%) 55%,
+        transparent);
   }
 
-  /* Typeface personalities for spines and covers */
-  .face-grotesk { font-family: var(--font-sans); font-weight: 900; letter-spacing: -0.01em; }
-  .face-wide { font-family: var(--font-sans); font-weight: 600; font-stretch: 125%; letter-spacing: 0.04em; text-transform: uppercase; }
-  .face-condensed { font-family: var(--font-sans); font-weight: 800; font-stretch: 62%; text-transform: uppercase; }
-  .face-serif { font-family: var(--font-serif); font-style: italic; letter-spacing: 0.01em; }
-  .face-display { font-family: var(--font-display); letter-spacing: 0.06em; }
-  .face-mono { font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  /* Typeface personalities for spines and covers
+     (the Archivo fonts are hard-coded here so the spines keep their look
+     even though the site's main fonts changed) */
+  .face-grotesk {
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .face-wide {
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-stretch: 125%;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .face-condensed {
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-stretch: 62%;
+    text-transform: uppercase;
+  }
+
+  .face-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+
+  .face-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+  }
+
+  .face-mono {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 
   /* Section headings: serif italic in the classic room, chunky grotesk with a pink star in the rose room */
   .heading-display {
@@ -566,7 +766,13 @@
     text-transform: uppercase;
     transition: background 0.2s, border-color 0.2s;
   }
+
   .pill:hover {
+    background: var(--paper);
+    border-color: var(--foreground);
+  }
+
+  .pill-active {
     background: var(--paper);
     border-color: var(--foreground);
   }
@@ -586,8 +792,14 @@
     outline: none;
     color: var(--foreground);
   }
-  .search-line::placeholder { color: var(--muted-foreground); }
-  .search-line:focus { border-bottom-color: var(--foreground); }
+
+  .search-line::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .search-line:focus {
+    border-bottom-color: var(--foreground);
+  }
 
   /* ----- Genre chips ----- */
   .chip {
@@ -603,7 +815,12 @@
     color: var(--muted-foreground);
     transition: all 0.2s;
   }
-  .chip:hover { color: var(--foreground); border-color: var(--foreground); }
+
+  .chip:hover {
+    color: var(--foreground);
+    border-color: var(--foreground);
+  }
+
   .chip[data-active="true"] {
     background: var(--foreground);
     color: var(--background);
@@ -618,7 +835,8 @@
     align-items: flex-end;
     gap: 1px;
     width: 100%;
-    padding: 16px 0 0;          /* room for the hover lift */
+    padding: 16px 0 0;
+    /* room for the hover lift */
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
@@ -626,8 +844,16 @@
     cursor: grab;
     touch-action: pan-x pan-y;
   }
-  .shelf-row::-webkit-scrollbar { display: none; }
-  .shelf-row.is-dragging { cursor: grabbing; user-select: none; }
+
+  .shelf-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shelf-row.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
   .shelf-row:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: -2px;
@@ -648,18 +874,21 @@
     margin-left: calc(50% - 50vw);
   }
 
-  /* ----- Spine with a real cover image (use together with .spine) ----- */
-  .spine-cover {
-    background-size: cover;
-    background-position: center;
-    cursor: pointer;
-    transition: transform 0.18s ease, filter 0.18s ease;
+  /* ----- Book spine hover effect ----- */
+  .spine {
+    position: relative;
+    transform-origin: left center;
+    transition:
+      transform 0.35s ease,
+      filter 0.35s ease;
   }
-  .spine-cover:hover,
-  .spine-cover:focus-visible {
-    transform: translateY(-10px);
+
+  .spine:hover,
+  .spine:focus-visible {
+    transform: perspective(800px) translate(-8px, -22px) rotateY(-12deg) rotateZ(-3deg);
+
     filter: brightness(1.08);
-    z-index: 5;
+    z-index: 10;
   }
 
   /* ----- Book tooltip (fixed so the scrolling shelf never clips it) ----- */
@@ -677,15 +906,23 @@
     line-height: 1.5;
     pointer-events: none;
   }
+
   .book-tooltip__title {
     font-family: var(--font-title);
     font-size: 1rem;
     font-weight: 500;
   }
+
   .book-tooltip__author {
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
+.books-row {
+  filter:
+    drop-shadow(-3px 0 3px rgba(0, 0, 0, 0.22))
+    drop-shadow(5px 2px 4px rgba(0, 0, 0, 0.22))
+    drop-shadow(0 6px 6px rgba(0, 0, 0, 0.2));
+}
 
   /* ----- Floating UI (top bar, bottom pill, feedback button) ----- */
   .floating-pill {
@@ -705,43 +942,98 @@
     text-transform: uppercase;
     box-shadow: 0 10px 30px -14px oklch(0 0 0 / 40%);
   }
-  .floating-pill--bottom { bottom: 1rem; left: 50%; transform: translateX(-50%); }
-  .floating-pill--top    { top: 0.75rem; right: 0.75rem; }
-  .floating-pill--corner { bottom: 1rem; right: 1rem; }
 
-  .no-scrollbar { scrollbar-width: none; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .floating-pill--bottom {
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .floating-pill--top {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .floating-pill--corner {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @keyframes pull-out {
-  from { opacity: 0; transform: translateY(24px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes settle {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes drift-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-25%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-25%);
+  }
 }
 
 @keyframes drift-right {
-  from { transform: translateX(-25%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-25%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 @keyframes caret-blink {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  50.01%,
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Respect the "reduce motion" setting */
 @media (prefers-reduced-motion: reduce) {
-  .hero-caret::after { animation: none; }
-  .spine-cover { transition: none; }
+  .hero-caret::after {
+    animation: none;
+  }
+
+  .spine-cover {
+    transition: none;
+  }
 }
 
 @utility animate-drift-left {
@@ -766,40 +1058,62 @@
    ========================================================= */
 
 /* ========== RESET ========== */
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--background);   /* follows the active theme */
+  background: var(--background);
+  /* follows the active theme */
 }
 
 body {
   display: block;
-  font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Space Mono", ui-monospace, monospace;
   -webkit-font-smoothing: antialiased;
 }
 
-#root { width: 100%; max-width: none; margin: 0; padding: 0; text-align: left; }
-a { text-decoration: none; }
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+a {
+  text-decoration: none;
+}
 
 /* Only change from your original: inside a layer, so it no longer overrides
    the fonts of the home page buttons (.pill, .chip) */
 @layer base {
-  button, input { font: inherit; }
+
+  button,
+  input {
+    font: inherit;
+  }
 }
 
-::selection { background: oklch(0.81 0.09 350); color: oklch(0.18 0.03 355); }
+::selection {
+  background: oklch(0.81 0.09 350);
+  color: oklch(0.18 0.03 355);
+}
 
 /* ========== TOKENS ==========
    Colors come from the active theme (classic, rose or light).
    Only the fonts are defined here. */
 .auth-page {
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Mono", ui-monospace, monospace;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
-  --font-heading: "Bricolage Grotesque", "Archivo", sans-serif;
+  --font-heading: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
 /* ========== PAGE LAYOUT ========== */
@@ -829,12 +1143,26 @@ a { text-decoration: none; }
   align-items: center;
 }
 
-.auth-plaid-panel { grid-column: 1; grid-row: 1 / span 2; }
-.auth-brand       { grid-column: 2; grid-row: 1; }
-.auth-card        { grid-column: 2; grid-row: 2; }
+.auth-plaid-panel {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.auth-brand {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.auth-card {
+  grid-column: 2;
+  grid-row: 2;
+}
 
 /* ========== BRAND ========== */
-.auth-brand { text-align: center; margin-bottom: 28px; }
+.auth-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
 
 .auth-brand h1 {
   margin: 0 0 6px;
@@ -867,7 +1195,7 @@ a { text-decoration: none; }
 .auth-title {
   margin: 0 0 12px;
   font-family: var(--font-heading);
-  font-weight: 800;
+  font-weight: 400;
   font-size: clamp(2rem, 4vw, 2.75rem);
   line-height: 1;
   letter-spacing: -0.035em;
@@ -888,9 +1216,17 @@ a { text-decoration: none; }
 }
 
 /* ========== FORM ========== */
-.auth-form { display: flex; flex-direction: column; gap: 20px; }
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-.form-input { display: flex; flex-direction: column; gap: 8px; }
+.form-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 
 .form-input label {
   font-family: var(--font-mono);
@@ -918,7 +1254,9 @@ a { text-decoration: none; }
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--lamp) 22%, transparent);
 }
 
-.form-input input::placeholder { color: var(--muted-foreground); }
+.form-input input::placeholder {
+  color: var(--muted-foreground);
+}
 
 /* "Forgot password?" is a link directly inside the form */
 .auth-forgot {
@@ -928,7 +1266,11 @@ a { text-decoration: none; }
   font-size: 12px;
   color: var(--muted-foreground);
 }
-.auth-forgot:hover { color: var(--lamp); text-decoration: underline; }
+
+.auth-forgot:hover {
+  color: var(--lamp);
+  text-decoration: underline;
+}
 
 .auth-button {
   width: 100%;
@@ -946,9 +1288,19 @@ a { text-decoration: none; }
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
 }
-.auth-button:hover { opacity: 0.88; }
-.auth-button:active { transform: translateY(1px); }
-.auth-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.auth-button:hover {
+  opacity: 0.88;
+}
+
+.auth-button:active {
+  transform: translateY(1px);
+}
+
+.auth-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .auth-footer {
   margin: 26px 0 0;
@@ -956,8 +1308,14 @@ a { text-decoration: none; }
   font-size: 13px;
   color: var(--foreground);
 }
-.auth-footer a { color: var(--lamp); }
-.auth-footer a:hover { text-decoration: underline; }
+
+.auth-footer a {
+  color: var(--lamp);
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
 
 /* ========== PLAID FOLDER (left) ==========
    Layers, back to front:
@@ -969,7 +1327,8 @@ a { text-decoration: none; }
   align-self: center;
   width: 100%;
   max-width: 480px;
-  height: 400px;             /* change this number to resize the folder */
+  height: 400px;
+  /* change this number to resize the folder */
   justify-self: center;
 }
 
@@ -992,7 +1351,8 @@ a { text-decoration: none; }
 .plaid-book {
   position: absolute;
   z-index: 1;
-  width: 150px;              /* book size */
+  width: 150px;
+  /* book size */
   height: 240px;
   border-radius: 6px 12px 12px 6px;
   box-shadow:
@@ -1003,7 +1363,8 @@ a { text-decoration: none; }
 
 /* back book, tilted left */
 .plaid-book--back {
-  top: -60px;                /* more negative = sticks out more */
+  top: -60px;
+  /* more negative = sticks out more */
   left: 36%;
   background: var(--folder-book-2);
   transform: rotate(-4deg);
@@ -1011,7 +1372,8 @@ a { text-decoration: none; }
 
 /* front book, tilted right */
 .plaid-book--front {
-  top: -38px;                /* more negative = sticks out more */
+  top: -38px;
+  /* more negative = sticks out more */
   right: 11%;
   background: var(--folder-book);
   transform: rotate(5deg);
@@ -1074,7 +1436,8 @@ a { text-decoration: none; }
 /* text box on top of the plaid */
 .plaid-note {
   position: absolute;
-  z-index: 3;                /* sits above the plaid */
+  z-index: 3;
+  /* sits above the plaid */
   left: 24px;
   right: 24px;
   bottom: 24px;
@@ -1097,7 +1460,7 @@ a { text-decoration: none; }
 .plaid-note-title {
   margin: 0 0 10px;
   font-family: var(--font-heading);
-  font-weight: 800;
+  font-weight: 400;
   font-size: 1.9rem;
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -1120,11 +1483,27 @@ a { text-decoration: none; }
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 900px) {
-  .auth-page { padding: 24px 16px; }
-  .auth-content { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
-  .auth-plaid-panel { display: none; }
-  .auth-brand, .auth-card { grid-column: 1; }
-  .auth-card { padding: 32px 24px; }
+  .auth-page {
+    padding: 24px 16px;
+  }
+
+  .auth-content {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+  }
+
+  .auth-plaid-panel {
+    display: none;
+  }
+
+  .auth-brand,
+  .auth-card {
+    grid-column: 1;
+  }
+
+  .auth-card {
+    padding: 32px 24px;
+  }
 }
 
 
@@ -1181,4 +1560,102 @@ a { text-decoration: none; }
 .auth-back-link:hover {
   color: var(--lamp);
   text-decoration: underline;
+}
+
+
+/* 3D book hover effect */
+.book-slot {
+  position: relative;
+  flex: none;
+  perspective: 900px;
+}
+
+.book-slot:hover,
+.book-slot:focus-within {
+  z-index: 10;
+}
+
+/* The part that moves: the spine + the front cover seen from the side */
+.book-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: left bottom;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-slot:hover .book-3d,
+.book-slot:focus-within .book-3d {
+  /* x, y movement, then how much the book turns */
+  transform: translate3d(-10px, -16px, 0) rotateY(-14deg);
+}
+
+/* The front cover, seen from the side.
+   Its width is the real book depth, set from React as --book-depth. */
+.book-edge {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: var(--book-depth, 130px);
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  backface-visibility: hidden;
+  background-color: var(--spine-bg);
+  background-size: cover;
+  background-position: center;
+}
+
+/* soft shadow near the spine, so the cover looks like it turns away */
+.book-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right,
+      oklch(0 0 0 / 40%),
+      oklch(0 0 0 / 8%) 35%,
+      transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-3d {
+    transition: none;
+  }
+}
+
+
+
+
+/*
+   LIGHT CLASSIC — GRAY & GLACIER BLUE FOLDER
+  */
+
+html.theme-light-classic {
+
+  --folder-back: #AEB7B8;
+
+  --folder-book: #D5DADB;
+  --folder-book-2: #BDDEDD;
+
+  --plaid-base: #F1F3F3;
+  --plaid-a: #AEB5B6;
+  --plaid-b: #D7DDDE;
+  --plaid-line: #FFFFFF;
+  --plaid-twill: rgb(80 90 90 / 12%);
+
+
+  --plaid-angle-a: 90deg;
+  --plaid-angle-b: 0deg;
+}
+
+
+html.theme-light-classic .auth-plaid-panel::after {
+  box-shadow: 0 25px 45px -25px rgb(0 0 0 / 25%);
+}
+
+
+html.theme-light-classic .plaid-book {
+  box-shadow:
+    8px 12px 20px rgb(0 0 0 / 18%),
+    inset 6px 0 0 rgb(255 255 255 / 35%),
+    inset -4px 0 8px rgb(0 0 0 / 12%);
 }

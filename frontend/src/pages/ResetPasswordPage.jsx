@@ -48,10 +48,10 @@ function ResetPasswordPage() {
                     message: "Your password has been reset successfully. Please log in."
                 }
             });
-            // setMessage("Your password has been reset successfully!");
+            
 
-        } catch (err) {
-            console.log(err);
+        } catch  {
+            
             setError("Password requirements not met! Please enter a valid password.");
 
         } finally {
